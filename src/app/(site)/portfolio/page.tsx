@@ -4,6 +4,7 @@ import { PortfolioGrid, type GridItem } from "@/components/PortfolioGrid";
 import { CtaBand } from "@/components/CtaBand";
 import { getCategories, getPortfolio } from "@/lib/data";
 import { SAMPLE_PORTFOLIO } from "@/lib/samples";
+import { getSampleImagery } from "@/lib/sampleImagery";
 import { publicStorageUrl } from "@/lib/supabase/server";
 
 export const metadata: Metadata = { title: "Portfolio", description: "Photography, video and content projects by VELD AND OAK.", alternates: { canonical: "/portfolio" } };
@@ -11,6 +12,7 @@ export const revalidate = 60;
 
 export default async function Portfolio() {
   const [cats, items] = await Promise.all([getCategories(), getPortfolio()]);
+  const imagery = getSampleImagery();
   const grid: GridItem[] = items.length
     ? items.map((p, i) => ({ key: p.id, title: p.title, category: p.portfolio_categories?.name || "", categorySlug: p.portfolio_categories?.slug || "", href: `/portfolio/${p.slug}`, image: p.cover_image_path ? publicStorageUrl(p.cover_image_path) : undefined, seed: i }))
     : SAMPLE_PORTFOLIO.map((p, i) => {
@@ -26,6 +28,16 @@ export default async function Portfolio() {
           <PortfolioGrid items={grid} categories={cats} />
         </div>
       </section>
+      {imagery.items.length > 0 && (
+        <section className="py-20 bg-sand/40" aria-labelledby="samples-h">
+          <div className="container-x">
+            <p className="text-xs tracking-[0.18em] uppercase text-olive-deep">Concept &amp; sample imagery</p>
+            <h2 id="samples-h" className="text-4xl md:text-5xl mt-2">The standard we shoot to.</h2>
+            <p className="mt-4 max-w-2xl text-charcoal/75">These are illustrative concept images showing the style, lighting and direction we work in. They are <strong>not photographs of past client work</strong>. Real project galleries are added above as they are published.</p>
+            <div className="mt-10"><PortfolioGrid items={imagery.items} categories={imagery.categories} /></div>
+          </div>
+        </section>
+      )}
       <CtaBand />
     </>
   );
