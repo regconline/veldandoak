@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Hero } from "@/components/Hero";
 import { Reveal } from "@/components/Reveal";
 import { CtaBand } from "@/components/CtaBand";
+import { AdvertVideo } from "@/components/AdvertVideo";
 import { SampleFrame } from "@/components/SampleFrame";
 import { content, getPackages, getPortfolio, getServices, getSettings, getTestimonials } from "@/lib/data";
 import { PROCESS_STEPS } from "@/lib/site";
@@ -21,6 +22,8 @@ export default async function Home() {
   return (
     <>
       <Hero headline={content(settings, "content.home.hero_headline")} text={content(settings, "content.home.hero_text")} videoUrl={hero.video_url || undefined} />
+
+      <AdvertVideo />
 
       <section className="py-24 md:py-32">
         <div className="container-x grid md:grid-cols-12 gap-12">
