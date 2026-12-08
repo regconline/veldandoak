@@ -19,6 +19,7 @@ export function Header() {
   useEffect(() => { document.body.style.overflow = open ? "hidden" : ""; }, [open]);
   const active = (h: string) => (h === "/" ? path === "/" : path.startsWith(h));
   return (
+    <>
     <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${solid || open ? "bg-charcoal/95 backdrop-blur border-b border-white/10" : "bg-gradient-to-b from-charcoal/80 to-transparent"}`}>
       <div className="container-x flex h-[72px] items-center justify-between gap-6">
         <Link href="/" aria-label="VELD AND OAK home" className="shrink-0">
@@ -39,8 +40,9 @@ export function Header() {
           </button>
         </div>
       </div>
+    </header>
       {open && (
-        <div className="lg:hidden fixed inset-x-0 top-[72px] bottom-0 bg-charcoal overflow-y-auto">
+        <div className="lg:hidden fixed inset-x-0 top-[72px] bottom-0 z-40 bg-charcoal overflow-y-auto">
           <nav aria-label="Mobile" className="container-x py-8 flex flex-col">
             {NAV.map((n) => (
               <Link key={n.href} href={n.href} className={`font-display text-4xl py-3 border-b border-white/10 ${active(n.href) ? "text-orange" : "text-ivory"}`}>{n.label}</Link>
@@ -49,6 +51,6 @@ export function Header() {
           </nav>
         </div>
       )}
-    </header>
+    </>
   );
 }
