@@ -10,12 +10,12 @@ const STEPS = ["Service", "Package", "Your details", "Extra info", "Confirm"];
 const BUDGETS = ["Under R5,000", "R5,000 to R10,000", "R10,000 to R25,000", "R25,000 to R50,000", "Over R50,000", "Not sure yet"];
 const ALLOWED = ["image/jpeg", "image/png", "image/webp", "application/pdf", "video/mp4", "text/plain"];
 
-export function QuoteForm({ packages, initialSlug }: { packages: Pkg[]; initialSlug?: string }) {
+export function QuoteForm({ packages, initialSlug, initialNote }: { packages: Pkg[]; initialSlug?: string; initialNote?: string }) {
   const initPkg = packages.find((p) => p.slug === initialSlug);
-  const [step, setStep] = useState(initPkg ? 2 : 0);
+  const [step, setStep] = useState(initPkg || initialNote ? 2 : 0);
   const [f, setF] = useState({
-    service: initPkg ? serviceForPackage(initPkg.slug, initPkg.category) : "", package_id: initPkg?.id || "", full_name: "", organisation: "", email: "", phone: "",
-    project_description: "", intended_use: "", preferred_location: "", estimated_budget: "", preferred_date: "", additional_requirements: "", creative_direction: "",
+    service: initPkg ? serviceForPackage(initPkg.slug, initPkg.category) : initialNote ? "Content Creation" : "", package_id: initPkg?.id || "", full_name: "", organisation: "", email: "", phone: "",
+    project_description: initialNote || "", intended_use: "", preferred_location: "", estimated_budget: "", preferred_date: "", additional_requirements: "", creative_direction: "",
     has_references: false, ongoing_monthly: false, once_off: true, consent: false, website: "",
   });
   const [files, setFiles] = useState<File[]>([]);

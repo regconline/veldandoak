@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/PageHero";
 import { PackageTabs } from "@/components/PackageTabs";
 import { CtaBand } from "@/components/CtaBand";
+import { AiStudioTeaser } from "@/components/AiStudioTeaser";
 import { getPackages, getSettings } from "@/lib/data";
 
-export const metadata: Metadata = { title: "Packages & Pricing", description: "Clear photography, video and monthly retainer pricing from VELD AND OAK. Prices are starting guides; every project is quoted in writing.", alternates: { canonical: "/packages" } };
+export const metadata: Metadata = { title: "Packages & Pricing", description: "Clear photography, video, AI video advert and monthly retainer pricing from VELD AND OAK. Prices are starting guides; every project is quoted in writing.", alternates: { canonical: "/packages" } };
 export const revalidate = 60;
 
 function termsOf(v: unknown): string[] {
@@ -20,6 +21,7 @@ export default async function Packages() {
     <>
       <PageHero eyebrow="Packages & pricing" title="Clear pricing. No surprises." text="These are starting guides in South African Rand. Every project is reviewed and confirmed in a written quotation." />
       <section className="py-20"><div className="container-x"><PackageTabs packages={packages} /></div></section>
+      <AiStudioTeaser />
       {terms.length > 0 && (
         <section className="bg-sand py-20">
           <div className="container-x max-w-4xl">
