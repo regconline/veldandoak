@@ -85,7 +85,7 @@ export default async function IndustryPage({ params }: P) {
         </div>
       </section>
 
-      <FaqList faqs={i.faqs} heading={`Questions from ${i.name.toLowerCase()}`} />
+      <FaqList faqs={i.faqs} heading="Common questions" />
 
       {others.length > 0 && (
         <section className="pb-16">
