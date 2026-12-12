@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
@@ -7,7 +8,7 @@ import { content, getSettings } from "@/lib/data";
 import { AUDIENCES, SITE } from "@/lib/site";
 import { paragraphs } from "@/lib/util";
 
-export const metadata: Metadata = { title: "About Us", description: "VELD AND OAK is a South African photography, video production and content creation company based in Bloemhof, North West.", alternates: { canonical: "/about" } };
+export const metadata: Metadata = pageMeta({ title: "About Us", description: "VELD AND OAK (Pty) Ltd is a South African AI video production, photography and content creation company based in Bloemhof, North West, working with businesses nationwide.", path: "/about" });
 export const revalidate = 60;
 
 const SYMBOLS = [

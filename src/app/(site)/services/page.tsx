@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
@@ -6,7 +7,7 @@ import { CtaBand } from "@/components/CtaBand";
 import { AiStudioTeaser } from "@/components/AiStudioTeaser";
 import { getServices } from "@/lib/data";
 
-export const metadata: Metadata = { title: "Services", description: "Photography, video production and content creation for businesses across South Africa, from Bloemhof, North West.", alternates: { canonical: "/services" } };
+export const metadata: Metadata = pageMeta({ title: "Services", description: "AI video adverts, video production, photography and content creation for businesses across South Africa, from VELD AND OAK in Bloemhof, North West.", path: "/services" });
 export const revalidate = 60;
 
 export default async function Services() {

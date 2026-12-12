@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { PageHero } from "@/components/PageHero";
 import { ContactForm } from "@/components/ContactForm";
 import { SITE, waLink } from "@/lib/site";
 import { getSettings } from "@/lib/data";
 
-export const metadata: Metadata = { title: "Contact", description: "Contact VELD AND OAK in Bloemhof, North West. Call, WhatsApp, email or send a message.", alternates: { canonical: "/contact" } };
+export const metadata: Metadata = pageMeta({ title: "Contact", description: "Contact VELD AND OAK for AI video adverts, video production and photography. Call or WhatsApp +27 61 308 7018, or send a message. Serving businesses across South Africa.", path: "/contact" });
 export const revalidate = 60;
 
 export default async function Contact() {

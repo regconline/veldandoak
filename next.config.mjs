@@ -26,6 +26,12 @@ const nextConfig = {
   },
   async headers() {
     return [
+      // Keep the *.vercel.app copies of the site out of search results; only www.veldandoak.co.za should rank.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "(?<sub>.*)\\.vercel\\.app" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
       {
         source: "/:path*",
         headers: [

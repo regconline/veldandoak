@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
 import { CtaBand } from "@/components/CtaBand";
 import { PROCESS_STEPS } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Our Process", description: "How VELD AND OAK works: discover, plan, book, create, refine and deliver.", alternates: { canonical: "/process" } };
+export const metadata: Metadata = pageMeta({ title: "Our Process", description: "How VELD AND OAK works, from brief to delivery: discover, plan, book, create, refine and deliver.", path: "/process" });
 
 export default function Process() {
   return (

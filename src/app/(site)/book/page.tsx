@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { PageHero } from "@/components/PageHero";
 import { BookingForm } from "@/components/BookingForm";
 import { getBookedDates, getPackages } from "@/lib/data";
 
-export const metadata: Metadata = { title: "Book a Session", description: "Request a booking date with VELD AND OAK. Requests stay pending until approved.", alternates: { canonical: "/book" } };
+export const metadata: Metadata = pageMeta({ title: "Book a Session", description: "Request a booking date with VELD AND OAK for a photography or video shoot. Requests stay pending until we approve them in writing.", path: "/book" });
 export const dynamic = "force-dynamic";
 
 export default async function Book() {

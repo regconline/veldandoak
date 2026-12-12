@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { SHOW_PORTFOLIO } from "@/lib/site";
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { PageHero } from "@/components/PageHero";
 import { PortfolioGrid, type GridItem } from "@/components/PortfolioGrid";
 import { CtaBand } from "@/components/CtaBand";
@@ -9,7 +10,7 @@ import { SAMPLE_PORTFOLIO } from "@/lib/samples";
 import { getSampleImagery } from "@/lib/sampleImagery";
 import { publicStorageUrl } from "@/lib/supabase/server";
 
-export const metadata: Metadata = { title: "Portfolio", description: "Photography, video and content projects by VELD AND OAK.", alternates: { canonical: "/portfolio" } };
+export const metadata: Metadata = pageMeta({ title: "Portfolio", description: "Photography, video and content projects by VELD AND OAK.", path: "/portfolio" });
 export const revalidate = 60;
 
 export default async function Portfolio() {

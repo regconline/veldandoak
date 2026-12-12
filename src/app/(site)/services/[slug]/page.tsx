@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHero } from "@/components/PageHero";
@@ -16,7 +17,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { slug } = await params;
   const s = (await getServices()).find((x) => x.slug === slug);
   if (!s) return {};
-  return { title: s.seo_title || s.name, description: s.seo_description || s.summary || undefined, alternates: { canonical: `/services/${s.slug}` } };
+  return pageMeta({ title: s.seo_title || `${s.name} for Businesses in South Africa`, description: s.seo_description || s.summary || "", path: `/services/${s.slug}` });
 }
 
 const CAT: Record<string, string> = { photography: "photography", "video-production": "video", "content-creation": "retainer" };
@@ -46,6 +47,16 @@ export default async function ServicePage({ params }: P) {
           </Reveal>
         </div>
       </section>
+      {(slug === "video-production" || slug === "content-creation") && (
+        <section className="pb-16">
+          <div className="container-x">
+            <Link href="/ai-video-ads" data-track={`ai_from_${slug}`} className="block bg-charcoal text-ivory on-dark p-8 md:p-10 hover:bg-coal transition-colors">
+              <p className="eyebrow mb-3">AI Content Studio</p>
+              <p className="text-2xl md:text-3xl">Need an advert without a film shoot? We make AI video adverts from your photos, from R2,950. →</p>
+            </Link>
+          </div>
+        </section>
+      )}
       {pk.length > 0 && (
         <section className="bg-sand py-20">
           <div className="container-x">

@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { PageHero } from "@/components/PageHero";
 import { content, getSettings } from "@/lib/data";
 import { DEFAULT_TERMS } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Terms & Conditions", alternates: { canonical: "/terms" } };
+export const metadata: Metadata = pageMeta({ title: "Terms & Conditions", description: "Terms for quotations, bookings, payments, revisions and usage rights at VELD AND OAK.", path: "/terms" });
 export const revalidate = 60;
 
 export default async function Page() {

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHero } from "@/components/PageHero";
@@ -14,7 +15,13 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { slug } = await params;
   const p = (await getPosts()).find((x) => x.slug === slug);
   if (!p) return {};
-  return { title: p.seo_title || p.title, description: p.seo_description || p.excerpt || undefined, alternates: { canonical: `/journal/${p.slug}` }, openGraph: { type: "article", publishedTime: p.published_at || undefined } };
+  const title = p.seo_title || p.title;
+  const description = p.seo_description || p.excerpt || "";
+  const path = `/journal/${p.slug}`;
+  return {
+    ...pageMeta({ title, description, path }),
+    openGraph: { type: "article", siteName: "VELD AND OAK", locale: "en_ZA", url: path, title, description, publishedTime: p.published_at || undefined, images: [{ url: "/og.jpg", width: 1200, height: 630 }] },
+  };
 }
 
 function Body({ text }: { text: string }) {

@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
 import { getPosts } from "@/lib/data";
 import { fmtDate } from "@/lib/util";
 
-export const metadata: Metadata = { title: "The Creative Journal", description: "Practical advice on photography, video and content for businesses.", alternates: { canonical: "/journal" } };
+export const metadata: Metadata = pageMeta({ title: "The Creative Journal", description: "Practical advice on video adverts, photography and social media content for South African businesses.", path: "/journal" });
 export const revalidate = 60;
 
 export default async function Journal() {

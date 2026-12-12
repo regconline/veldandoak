@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { PageHero } from "@/components/PageHero";
 import { PackageTabs } from "@/components/PackageTabs";
 import { CtaBand } from "@/components/CtaBand";
 import { AiStudioTeaser } from "@/components/AiStudioTeaser";
 import { getPackages, getSettings } from "@/lib/data";
 
-export const metadata: Metadata = { title: "Packages & Pricing", description: "Clear photography, video, AI video advert and monthly retainer pricing from VELD AND OAK. Prices are starting guides; every project is quoted in writing.", alternates: { canonical: "/packages" } };
+export const metadata: Metadata = pageMeta({ title: "Packages & Pricing", description: "Prices for AI video adverts, photography, video production and monthly content plans from VELD AND OAK. In South African Rand, with no VAT added. Every project is confirmed in writing.", path: "/packages" });
 export const revalidate = 60;
 
 function termsOf(v: unknown): string[] {

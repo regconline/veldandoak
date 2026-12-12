@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { PageHero } from "@/components/PageHero";
 import { QuoteForm } from "@/components/QuoteForm";
 import { getPackages } from "@/lib/data";
 import { findStudioPackage } from "@/lib/aiStudio";
 
-export const metadata: Metadata = { title: "Get a Quote", description: "Request a written quotation for photography, video production or content creation from VELD AND OAK.", alternates: { canonical: "/quote" } };
+export const metadata: Metadata = pageMeta({ title: "Get a Quote", description: "Request a written quote for an AI video advert, video production, photography or monthly content from VELD AND OAK.", path: "/quote" });
 export const dynamic = "force-dynamic";
 
 export default async function Quote({ searchParams }: { searchParams: Promise<{ package?: string; studio?: string }> }) {

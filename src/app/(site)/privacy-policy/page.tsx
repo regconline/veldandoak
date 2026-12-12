@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { PageHero } from "@/components/PageHero";
 import { content, getSettings } from "@/lib/data";
 import { DEFAULT_PRIVACY } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Privacy Policy", alternates: { canonical: "/privacy-policy" } };
+export const metadata: Metadata = pageMeta({ title: "Privacy Policy", description: "How VELD AND OAK collects and protects personal information under POPIA.", path: "/privacy-policy" });
 export const revalidate = 60;
 
 export default async function Page() {

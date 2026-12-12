@@ -3,13 +3,41 @@ import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
 import { CtaBand } from "@/components/CtaBand";
-import { AI_ADVERTS, REEL_PACKS, STUDIO_ADDONS, STUDIO_RETAINERS, STUDIO_TERMS, type StudioPackage } from "@/lib/aiStudio";
+import { StudioCard as Card } from "@/components/StudioCard";
+import { FaqList } from "@/components/FaqList";
+import { AI_ADVERTS, REEL_PACKS, STUDIO_ADDONS, STUDIO_RETAINERS, STUDIO_TERMS, ALL_STUDIO } from "@/lib/aiStudio";
+import { AI_FAQS, INDUSTRIES } from "@/lib/aiIndustries";
+import { pageMeta } from "@/lib/seo";
+import { breadcrumbSchema, faqSchema, studioServiceSchema } from "@/lib/schema";
+import { waLink } from "@/lib/site";
+import { jsonLd } from "@/lib/util";
 
-export const metadata: Metadata = {
-  title: "AI Video Adverts & Content Pricing",
-  description: "AI video adverts made from your own photos, from R2,950, plus reel packs and monthly content retainers from R8,950 a month. VELD AND OAK AI Content Studio.",
-  alternates: { canonical: "/ai-video-ads" },
-};
+const DESCRIPTION =
+  "AI video production for South African businesses. We turn your photos into scripted video adverts and reels for Facebook, Instagram, TikTok and WhatsApp. From R2,950, delivered online anywhere in South Africa.";
+
+export const metadata: Metadata = pageMeta({
+  title: "AI Video Production in South Africa | AI Video Ads",
+  description: DESCRIPTION,
+  path: "/ai-video-ads",
+});
+
+const WA_AI = "Hello VELD AND OAK. I would like an AI video advert for my business. Here is what I want to promote:";
+
+const WHO: [string, string, string?][] = [
+  ["Construction and building", "Turn site and project photos into adverts that show what your team builds.", "/ai-video-ads/construction"],
+  ["Solar and backup power", "Show your real installations and the packages you sell.", "/ai-video-ads/solar"],
+  ["Shops and product brands", "Put your products in motion for launches, specials and online sales."],
+  ["Restaurants, takeaways and caterers", "Make your menu and specials look as good as they taste."],
+  ["Salons, barbers and beauty", "Show your work, your space and your prices in a short reel."],
+  ["Guest houses, venues and property", "Turn room and venue photos into a walk-through advert."],
+];
+
+const WHY: [string, string][] = [
+  ["No film shoot needed", "We work from photos you already have, so there is no crew, no shoot day and no disruption to your business."],
+  ["Scripted for your business", "Every advert has its own concept, script and edit. We do not drop your logo into a template."],
+  ["Made for every platform", "Vertical for TikTok, Reels, Shorts and WhatsApp Status, plus 4:5 and landscape from the Signature Ad up."],
+  ["Honest AI", "Your products are shown as they really are. No fake reviews, no made-up results and no real people without their signed consent."],
+];
 
 const STEPS = [
   ["01", "Send your photos", "Share product or business photos and a short brief about what you want to promote."],
@@ -18,36 +46,19 @@ const STEPS = [
   ["04", "Post everywhere", "You receive finished files for Facebook, Instagram, TikTok, YouTube Shorts and WhatsApp Status."],
 ];
 
-function Card({ p }: { p: StudioPackage }) {
-  return (
-    <article className={`flex flex-col p-7 border ${p.featured ? "bg-olive-dark text-ivory border-olive-dark" : "bg-white border-charcoal/15"}`}>
-      {p.featured && <p className="text-[0.65rem] tracking-[0.22em] uppercase font-semibold text-orange mb-2">Most popular</p>}
-      <h3 className="text-3xl">{p.name}</h3>
-      <p className={`mt-3 text-2xl font-semibold ${p.featured ? "text-orange" : "text-orange-deep"}`}>
-        {p.price}{p.unit && <span className="text-sm font-medium opacity-75"> {p.unit}</span>}
-      </p>
-      <p className="mt-4 text-sm leading-relaxed opacity-85">{p.oneLine}</p>
-      <ul className="mt-5 space-y-2 text-sm flex-1">
-        {p.includes.map((d) => <li key={d} className="flex gap-2"><span className={p.featured ? "text-orange" : "text-olive-deep"}>✓</span><span className="opacity-90">{d}</span></li>)}
-      </ul>
-      {p.turnaround && <p className="mt-5 text-xs uppercase tracking-[0.14em] opacity-70">Turnaround: {p.turnaround}</p>}
-      <Link href={`/quote?studio=${p.slug}`} data-track={`quote_${p.slug}`} className={`btn mt-7 ${p.featured ? "btn-primary" : "btn-outline"}`}>Request this package</Link>
-    </article>
-  );
-}
-
 export default function AiVideoAds() {
   return (
     <>
       <PageHero
-        eyebrow="AI Content Studio"
-        title="Your photos, turned into adverts that sell."
-        text="Send us your product or business photos and get back finished video adverts and reels, scripted, directed and edited for social media. Prices are in South African Rand, with no VAT added."
+        eyebrow="AI video production · South Africa"
+        title="AI video adverts for South African businesses."
+        text="Send us photos of your products, projects or premises. We script, direct and edit finished video adverts and reels for Facebook, Instagram, TikTok, YouTube Shorts and WhatsApp Status, from R2,950. Everything runs online, so we work with businesses anywhere in South Africa."
       >
         <div className="mt-10 flex flex-col sm:flex-row gap-4">
-          <a href="#adverts" className="btn btn-primary">See advert prices</a>
-          <a href="#retainers" className="btn btn-ghost">Monthly content plans</a>
+          <a href={waLink(WA_AI)} target="_blank" rel="noopener noreferrer" data-track="ai_hero_whatsapp" className="btn btn-primary">WhatsApp us your photos</a>
+          <a href="#adverts" className="btn btn-ghost">See advert prices</a>
         </div>
+        <p className="mt-6 text-sm text-ivory/65">Prices in South African Rand. No VAT added. You see a watermarked preview before you pay the balance.</p>
       </PageHero>
 
       <section className="py-16 bg-sand">
@@ -59,6 +70,42 @@ export default function AiVideoAds() {
               <p className="mt-2 text-sm text-charcoal/75 leading-relaxed">{d}</p>
             </Reveal>
           ))}
+        </div>
+      </section>
+
+      <section className="py-20" aria-labelledby="who-heading">
+        <div className="container-x">
+          <Reveal>
+            <p className="eyebrow mb-4">Who it is for</p>
+            <h2 id="who-heading" className="text-4xl md:text-5xl max-w-3xl">Built for small and growing businesses that need to be seen.</h2>
+            <p className="mt-4 max-w-2xl text-charcoal/75">If you have photos of your work and something to sell, we can turn them into an advert. These are the businesses we make the most adverts for.</p>
+          </Reveal>
+          <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-charcoal/15 border border-charcoal/15">
+            {WHO.map(([t, d, href]) => (
+              <div key={t} className="bg-ivory p-7 flex flex-col">
+                <h3 className="text-2xl">{t}</h3>
+                <p className="mt-2 text-sm text-charcoal/75 leading-relaxed flex-1">{d}</p>
+                {href && <Link href={href} className="mt-4 text-xs font-semibold tracking-[0.18em] uppercase text-orange-deep hover:underline">Adverts for {t.split(" ")[0].toLowerCase()} →</Link>}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 bg-charcoal text-ivory on-dark" aria-labelledby="why-heading">
+        <div className="container-x">
+          <Reveal>
+            <p className="eyebrow mb-4">Why an AI video advert</p>
+            <h2 id="why-heading" className="text-4xl md:text-5xl max-w-3xl">A professional advert without a film shoot.</h2>
+          </Reveal>
+          <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {WHY.map(([t, d]) => (
+              <div key={t}>
+                <h3 className="text-2xl text-orange">{t}</h3>
+                <p className="mt-2 text-sm text-ivory/75 leading-relaxed">{d}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -94,6 +141,15 @@ export default function AiVideoAds() {
         </div>
       </section>
 
+      <section className="py-16">
+        <div className="container-x">
+          <h2 className="text-3xl md:text-4xl">Adverts for your industry</h2>
+          <div className="mt-6 flex flex-wrap gap-4">
+            {INDUSTRIES.map((i) => <Link key={i.slug} href={`/ai-video-ads/${i.slug}`} className="btn btn-outline">{i.name}</Link>)}
+          </div>
+        </div>
+      </section>
+
       <section id="add-ons" className="py-20 bg-sand scroll-mt-24">
         <div className="container-x max-w-4xl">
           <h2 className="text-4xl mb-8">Add-ons</h2>
@@ -124,7 +180,18 @@ export default function AiVideoAds() {
         </div>
       </section>
 
-      <CtaBand heading="READY FOR YOUR FIRST AD?" text="Tell us what you want to promote and we will recommend the right package and confirm it in writing." />
+      <FaqList faqs={AI_FAQS} />
+
+      <CtaBand
+        heading="READY FOR YOUR FIRST AD?"
+        text="Send us a few photos and tell us what you want to promote. We will recommend the right package and confirm the price in writing."
+        waMessage={WA_AI}
+        quoteHref="/quote?studio=signature-ad"
+      />
+
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(studioServiceSchema({ name: "AI video adverts and content", description: DESCRIPTION, path: "/ai-video-ads", packages: ALL_STUDIO })) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqSchema(AI_FAQS)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbSchema([["Home", "/"], ["AI Video Ads", "/ai-video-ads"]])) }} />
     </>
   );
 }

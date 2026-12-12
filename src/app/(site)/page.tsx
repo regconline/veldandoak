@@ -4,6 +4,9 @@ import { Hero } from "@/components/Hero";
 import { Reveal } from "@/components/Reveal";
 import { CtaBand } from "@/components/CtaBand";
 import { AdvertVideo } from "@/components/AdvertVideo";
+import { AiStudioTeaser } from "@/components/AiStudioTeaser";
+import type { Metadata } from "next";
+import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, pageMeta } from "@/lib/seo";
 import { SampleFrame } from "@/components/SampleFrame";
 import { content, getPackages, getPortfolio, getServices, getSettings, getTestimonials } from "@/lib/data";
 import { PROCESS_STEPS, SHOW_PORTFOLIO } from "@/lib/site";
@@ -12,6 +15,7 @@ import { publicStorageUrl } from "@/lib/supabase/server";
 import { paragraphs } from "@/lib/util";
 
 export const revalidate = 60;
+export const metadata: Metadata = pageMeta({ title: DEFAULT_TITLE, description: DEFAULT_DESCRIPTION, path: "/", absoluteTitle: true });
 
 export default async function Home() {
   const [settings, services, portfolio, packages, testimonials] = await Promise.all([getSettings(), getServices(), SHOW_PORTFOLIO ? getPortfolio() : Promise.resolve([]), getPackages(), getTestimonials()]);
@@ -24,6 +28,8 @@ export default async function Home() {
       <Hero headline={content(settings, "content.home.hero_headline")} text={content(settings, "content.home.hero_text")} videoUrl={hero.video_url || undefined} />
 
       <AdvertVideo />
+
+      <AiStudioTeaser />
 
       <section className="py-24 md:py-32">
         <div className="container-x grid md:grid-cols-12 gap-12">
