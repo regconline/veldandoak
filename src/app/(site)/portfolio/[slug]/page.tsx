@@ -1,7 +1,8 @@
+import { SHOW_PORTFOLIO } from "@/lib/site";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { PageHero } from "@/components/PageHero";
 import { CtaBand } from "@/components/CtaBand";
 import { getPortfolio } from "@/lib/data";
@@ -10,8 +11,9 @@ import { fmtDate, paragraphs } from "@/lib/util";
 
 export const revalidate = 60;
 type P = { params: Promise<{ slug: string }> };
-export async function generateStaticParams() { return (await getPortfolio()).map((p) => ({ slug: p.slug })); }
+export async function generateStaticParams() { if (!SHOW_PORTFOLIO) return []; return (await getPortfolio()).map((p) => ({ slug: p.slug })); }
 export async function generateMetadata({ params }: P): Promise<Metadata> {
+  if (!SHOW_PORTFOLIO) return {};
   const { slug } = await params;
   const p = (await getPortfolio()).find((x) => x.slug === slug);
   if (!p) return {};
@@ -19,6 +21,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
 }
 
 export default async function Project({ params }: P) {
+  if (!SHOW_PORTFOLIO) redirect("/");
   const { slug } = await params;
   const p = (await getPortfolio()).find((x) => x.slug === slug);
   if (!p) notFound();

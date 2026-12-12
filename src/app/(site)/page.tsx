@@ -6,7 +6,7 @@ import { CtaBand } from "@/components/CtaBand";
 import { AdvertVideo } from "@/components/AdvertVideo";
 import { SampleFrame } from "@/components/SampleFrame";
 import { content, getPackages, getPortfolio, getServices, getSettings, getTestimonials } from "@/lib/data";
-import { PROCESS_STEPS } from "@/lib/site";
+import { PROCESS_STEPS, SHOW_PORTFOLIO } from "@/lib/site";
 import { SAMPLE_PORTFOLIO } from "@/lib/samples";
 import { publicStorageUrl } from "@/lib/supabase/server";
 import { paragraphs } from "@/lib/util";
@@ -14,7 +14,7 @@ import { paragraphs } from "@/lib/util";
 export const revalidate = 60;
 
 export default async function Home() {
-  const [settings, services, portfolio, packages, testimonials] = await Promise.all([getSettings(), getServices(), getPortfolio(), getPackages(), getTestimonials()]);
+  const [settings, services, portfolio, packages, testimonials] = await Promise.all([getSettings(), getServices(), SHOW_PORTFOLIO ? getPortfolio() : Promise.resolve([]), getPackages(), getTestimonials()]);
   const hero = (settings.hero || {}) as { video_url?: string };
   const featured = portfolio.filter((p) => p.featured).concat(portfolio.filter((p) => !p.featured)).slice(0, 6);
   const retainers = packages.filter((p) => p.category === "retainer");
@@ -57,7 +57,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="py-24 md:py-32">
+      {SHOW_PORTFOLIO && <section className="py-24 md:py-32">
         <div className="container-x">
           <Reveal className="flex flex-wrap items-end justify-between gap-6 mb-12">
             <div><p className="eyebrow mb-4">Featured work</p><h2 className="text-4xl md:text-5xl">Selected projects</h2></div>
@@ -84,7 +84,7 @@ export default async function Home() {
           </div>
           {featured.length === 0 && <p className="mt-6 text-sm text-charcoal/60">Sample frames shown while our first client projects are being published. They are not client work.</p>}
         </div>
-      </section>
+      </section>}
 
       <section className="bg-charcoal text-ivory on-dark py-24 md:py-32">
         <div className="container-x">

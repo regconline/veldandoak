@@ -1,3 +1,5 @@
+import { redirect } from "next/navigation";
+import { SHOW_PORTFOLIO } from "@/lib/site";
 import type { Metadata } from "next";
 import { PageHero } from "@/components/PageHero";
 import { PortfolioGrid, type GridItem } from "@/components/PortfolioGrid";
@@ -11,6 +13,7 @@ export const metadata: Metadata = { title: "Portfolio", description: "Photograph
 export const revalidate = 60;
 
 export default async function Portfolio() {
+  if (!SHOW_PORTFOLIO) redirect("/");
   const [cats, items] = await Promise.all([getCategories(), getPortfolio()]);
   const imagery = getSampleImagery();
   const grid: GridItem[] = items.length

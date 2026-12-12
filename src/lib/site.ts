@@ -38,7 +38,11 @@ export function siteUrl() {
   return raw.replace(/\/$/, "");
 }
 
-export const NAV: { href: string; label: string; short?: string }[] = [
+// Portfolio is hidden from the public site for now. Set to true to bring back the page,
+// menu link, homepage "Selected projects" section and sitemap entries. Admin is unaffected.
+export const SHOW_PORTFOLIO = false;
+
+const ALL_NAV: { href: string; label: string; short?: string }[] = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About Us" },
   { href: "/services", label: "Services" },
@@ -48,6 +52,8 @@ export const NAV: { href: string; label: string; short?: string }[] = [
   { href: "/process", label: "Our Process" },
   { href: "/contact", label: "Contact" },
 ];
+
+export const NAV = ALL_NAV.filter((n) => SHOW_PORTFOLIO || n.href !== "/portfolio");
 
 // Must match the values accepted by public.submit_enquiry / public.submit_booking
 export const SERVICE_CHOICES = [
