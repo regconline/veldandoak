@@ -10,6 +10,9 @@ import { siteUrl } from "@/lib/site";
 import { jsonLd, paragraphs } from "@/lib/util";
 
 export const revalidate = 60;
+
+// Launch offer runs 1 to 15 January 2027 (SAST). The section hides itself after that.
+const launchOfferOpen = () => Date.now() < Date.parse("2027-01-16T00:00:00+02:00");
 type P = { params: Promise<{ slug: string }> };
 
 export async function generateStaticParams() { return (await getServices()).map((s) => ({ slug: s.slug })); }
@@ -47,6 +50,24 @@ export default async function ServicePage({ params }: P) {
           </Reveal>
         </div>
       </section>
+      {slug === "content-creation" && launchOfferOpen() && (
+        <section id="free-30-days" className="pb-16 scroll-mt-24">
+          <div className="container-x">
+            <div className="border-2 border-orange-deep bg-ivory p-8 md:p-10 grid md:grid-cols-12 gap-8 items-center">
+              <div className="md:col-span-8">
+                <p className="eyebrow mb-3 text-orange-deep">Launch offer · 1 to 15 January 2027</p>
+                <h2 className="text-3xl md:text-4xl">Get started free for 30 days</h2>
+                <p className="mt-4 text-lg leading-relaxed text-charcoal/80">Sign up for any monthly package between 1 and 15 January 2027 and your first 30 days are free. That covers social media management, social ads management and the AI Content Studio, plus a website built for you and hosted for 12 months.</p>
+                <p className="mt-3 text-lg leading-relaxed text-charcoal/80">You pay only R150 for your domain and R150 for the first month of hosting when you sign.</p>
+                <p className="mt-3 text-sm text-charcoal/60">Once per business. Ad budget and add-ons are not included. Your signed agreement sets out exactly what your free month includes and what happens from day 31.</p>
+              </div>
+              <div className="md:col-span-4 md:text-right">
+                <Link href="/quote?offer=free-30-days" data-track="free_30_days" className="btn btn-primary">Start my free 30 days</Link>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
       {slug === "content-creation" && (
         <section className="pb-16">
           <div className="container-x">
