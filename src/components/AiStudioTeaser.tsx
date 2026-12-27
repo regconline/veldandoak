@@ -18,7 +18,7 @@ export function AiStudioTeaser() {
           {rows.map((p) => (
             <Link key={p.slug} href={`/ai-video-ads#${p.unit ? "retainers" : "adverts"}`} className="bg-charcoal p-6 hover:bg-coal transition-colors">
               <h3 className="text-2xl">{p.name}</h3>
-              <p className="mt-2 text-orange font-semibold">{p.unit ? "From " : ""}{p.price}{p.unit ? ` ${p.unit}` : ""}</p>
+              <p className="mt-2 text-orange font-semibold">{p.price}{p.unit ? ` ${p.unit}` : ""}</p>
               <p className="mt-2 text-sm text-ivory/70">{p.oneLine}</p>
             </Link>
           ))}

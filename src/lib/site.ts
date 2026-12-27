@@ -87,7 +87,7 @@ export const DEFAULT_CONTENT: Record<string, string> = {
   "content.home.cta_text":
     "Whether you need professional photography, a brand film or consistent monthly content, let's bring your vision to life.",
   "content.about.story":
-    "VELD AND OAK was built around a simple belief: good visual content should be intentional, professional and accessible to businesses that want to grow.\n\nInspired by the South African landscape and the enduring strength represented by the oak, we bring together photography, video production and content creation under one creative identity.\n\nWe work with businesses, professional practices, brands, event organisers and individuals to create visual content that communicates clearly and leaves a lasting impression.",
+    "VELD AND OAK was built around a simple belief: good visual content should be intentional, professional and accessible to businesses that want to grow.\n\nInspired by the South African landscape and the enduring strength represented by the oak, we bring together photography, video production and content creation under one creative identity.\n\nWe work with businesses, professional firms, brands, event organisers and individuals to create visual content that communicates clearly and leaves a lasting impression.",
   "content.about.vision": "To be the first call for businesses in our region that want professional, consistent visual content.",
   "content.about.mission":
     "To produce honest, well-crafted photos and videos on time, on brief and at fair prices, and to make content easy for busy business owners.",
@@ -102,7 +102,7 @@ export const DEFAULT_CONTENT: Record<string, string> = {
 export const AUDIENCES: { title: string; text: string }[] = [
   { title: "Small and medium-sized businesses", text: "Regular, professional content that makes a growing business look as capable as it is." },
   { title: "Corporate organisations", text: "Company films, team portraits and corporate communication, planned and delivered to schedule." },
-  { title: "Healthcare and professional practices", text: "Respectful, consistent imagery and video for clinics, firms and practices, with consent handled properly." },
+  { title: "Professional firms", text: "Respectful, consistent imagery and video for law, accounting, engineering and other professional firms, with consent handled properly." },
   { title: "Retail and product businesses", text: "Clean, consistent product images and short videos that support online and in-store sales." },
   { title: "Restaurants and hospitality", text: "Food, spaces and atmosphere, photographed and filmed to invite people in." },
   { title: "Event organisers and venues", text: "Event coverage and highlight films that capture the day and extend its reach." },
@@ -154,7 +154,7 @@ export const DEFAULT_TERMS = `Draft for legal review before publication.
 All requests are reviewed before a formal quotation is issued. A booking is confirmed only when we approve it in writing and the deposit is received. A selected date is not reserved until then.
 
 2. Prices and payment
-Prices are in South African Rand and exclude VAT where applicable. Projects require a 50% deposit to secure the date, and the balance is payable before final delivery or on the agreed date. Monthly retainers are billed in advance and have a three-month minimum commitment.
+Prices are in South African Rand. VELD AND OAK is not VAT-registered, so no VAT is added. Projects require a 50% deposit to secure the date, and the balance is payable before final delivery or on the agreed date. Monthly retainers are billed in advance and have a three-month minimum commitment.
 
 3. Revisions
 Two revision rounds are included where specified. Additional revisions are billed separately.
