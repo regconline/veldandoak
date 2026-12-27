@@ -78,7 +78,7 @@ export default function AiVideoAds() {
           <Reveal>
             <p className="eyebrow mb-4">Who it is for</p>
             <h2 id="who-heading" className="text-4xl md:text-5xl max-w-3xl">Built for small and growing businesses that need to be seen.</h2>
-            <p className="mt-4 max-w-2xl text-charcoal/75">If you have photos of your work and something to sell, we can turn them into an advert. These are the businesses we make the most adverts for.</p>
+            <p className="mt-4 max-w-2xl text-charcoal/75">If you have photos of your work and something to sell, we can turn them into an advert. We work with every industry except healthcare, and these are the businesses we make the most adverts for.</p>
           </Reveal>
           <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-charcoal/15 border border-charcoal/15">
             {WHO.map(([t, d, href]) => (

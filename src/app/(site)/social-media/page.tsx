@@ -30,7 +30,7 @@ export default function SocialMedia() {
       <PageHero
         eyebrow="Social media & ads · South Africa"
         title="Social media and ads, managed for you."
-        text="We run your pages and your paid campaigns on Facebook, Instagram and TikTok, so you can get on with running your business. Monthly packages for businesses outside healthcare, such as construction, solar, retail, food, beauty and property, anywhere in South Africa."
+        text="We run your pages and your paid campaigns on Facebook, Instagram and TikTok, so you can get on with running your business. Monthly packages for every industry except healthcare, from construction and solar to retail, food, beauty and property, anywhere in South Africa."
       >
         <div className="mt-10 flex flex-col sm:flex-row gap-4">
           <a href="#management" className="btn btn-primary">Social media management</a>

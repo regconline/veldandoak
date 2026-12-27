@@ -90,7 +90,7 @@ export const SOCIAL_ADS: StudioPackage[] = [
 export const SOCIAL_TERMS: [string, string][] = [
   ["Prices", "Monthly fees in South African Rand. VELD AND OAK is not VAT-registered, so no VAT is charged."],
   ["Ad budget", "The ad budget is not included in the ads management fee. You pay it straight to Meta or TikTok with your own card, so it never passes through us and you always see exactly what was spent."],
-  ["Who we work with", "Businesses outside healthcare, such as construction, solar, retail, food, beauty, property and professional services."],
+  ["Who we work with", "Every industry except healthcare: construction, solar, retail, food, beauty, property, professional services and more."],
   ["AI video ads", "Add AI video adverts made from your photos to any ads package, from R2,950 per advert."],
   ["In writing", "Every package is confirmed in a written quotation before we start."],
 ];

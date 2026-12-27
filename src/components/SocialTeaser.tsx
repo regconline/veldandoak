@@ -13,7 +13,7 @@ export function SocialTeaser() {
         <Reveal className="lg:col-span-5">
           <p className="eyebrow mb-4">Social media & ads</p>
           <h2 className="text-4xl md:text-5xl">Monthly social media and ads management.</h2>
-          <p className="mt-5 text-charcoal/75 leading-relaxed">For businesses outside healthcare, anywhere in South Africa. Add AI video adverts to any ads package.</p>
+          <p className="mt-5 text-charcoal/75 leading-relaxed">For every industry except healthcare, anywhere in South Africa. Add AI video adverts to any ads package.</p>
           <Link href="/social-media" data-track="cta_social_teaser" className="btn btn-primary mt-8">See social media &amp; ads pricing</Link>
         </Reveal>
         <div className="lg:col-span-7 grid sm:grid-cols-2 gap-px bg-charcoal/15 border border-charcoal/15">

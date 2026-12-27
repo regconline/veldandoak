@@ -43,7 +43,7 @@ ${pk(SOCIAL_MANAGEMENT)}
 ## Social ads management on Meta and TikTok (monthly fee, ad budget extra)
 ${pk(SOCIAL_ADS)}
 - The client pays the ad budget straight to Meta or TikTok with their own card. AI video adverts are an add-on to any ads package.
-- ${SITE.name} works with businesses outside healthcare.
+- ${SITE.name} works with every industry except healthcare.
 
 ## Common questions
 ${AI_FAQS.map(([q, a]) => `- ${q} ${a}`).join("\n")}
