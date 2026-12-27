@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   authors: [{ name: SITE.legalName }],
   creator: SITE.legalName,
   publisher: SITE.legalName,
-  category: "Video production",
+  category: "AI video adverts and social media management",
   openGraph: { type: "website", siteName: SITE.name, locale: "en_ZA", title: DEFAULT_TITLE, description: DEFAULT_DESCRIPTION, images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "VELD AND OAK" }] },
   twitter: { card: "summary_large_image", title: DEFAULT_TITLE, description: DEFAULT_DESCRIPTION, images: ["/og.jpg"] },
   icons: { icon: "/icon.png", apple: "/apple-icon.png" },
