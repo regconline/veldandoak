@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   title: { default: DEFAULT_TITLE, template: "%s | VELD AND OAK" },
   description: DEFAULT_DESCRIPTION,
   applicationName: SITE.name,
-  keywords: ["AI video production South Africa", "AI video ads", "AI video adverts", "promo videos for businesses", "social media video ads", "video production South Africa", "content creation", "photography North West"],
+  keywords: ["AI video production South Africa", "AI video ads", "AI video adverts", "promo videos for businesses", "social media video ads", "social media management South Africa", "social media ads management", "content creation"],
   authors: [{ name: SITE.legalName }],
   creator: SITE.legalName,
   publisher: SITE.legalName,

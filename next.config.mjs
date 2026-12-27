@@ -24,6 +24,14 @@ const nextConfig = {
     formats: ["image/avif", "image/webp"],
     remotePatterns: supabaseHost ? [{ protocol: "https", hostname: supabaseHost, pathname: "/storage/v1/object/public/**" }] : [],
   },
+  async redirects() {
+    // Shoot-based services were withdrawn on 27 Dec 2026; every service is now delivered online.
+    return [
+      { source: "/services/photography", destination: "/services", permanent: false },
+      { source: "/services/video-production", destination: "/services", permanent: false },
+      { source: "/services/specialist-services", destination: "/services", permanent: false },
+    ];
+  },
   async headers() {
     return [
       // Keep the *.vercel.app copies of the site out of search results; only www.veldandoak.co.za should rank.

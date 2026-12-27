@@ -5,14 +5,14 @@ import { PageHero } from "@/components/PageHero";
 import { getPosts } from "@/lib/data";
 import { fmtDate } from "@/lib/util";
 
-export const metadata: Metadata = pageMeta({ title: "The Creative Journal", description: "Practical advice on video adverts, photography and social media content for South African businesses.", path: "/journal" });
+export const metadata: Metadata = pageMeta({ title: "The Creative Journal", description: "Practical advice on video adverts and social media content for South African businesses.", path: "/journal" });
 export const revalidate = 60;
 
 export default async function Journal() {
   const posts = await getPosts();
   return (
     <>
-      <PageHero eyebrow="Blog" title="THE CREATIVE JOURNAL" text="Practical thinking on photography, video and content for growing businesses." />
+      <PageHero eyebrow="Blog" title="THE CREATIVE JOURNAL" text="Practical thinking on adverts, content and social media for growing businesses." />
       <section className="py-20"><div className="container-x grid md:grid-cols-2 lg:grid-cols-3 gap-8">
         {posts.map((p) => (
           <article key={p.id} className="border-t-2 border-charcoal pt-5">

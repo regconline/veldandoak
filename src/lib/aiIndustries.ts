@@ -46,7 +46,7 @@ export const INDUSTRIES: Industry[] = [
       { slug: "studio-lite", why: "Four videos and four posts a month to stay visible between projects." },
     ],
     faqs: [
-      ["Do you need to come to site?", "No. The adverts are made from photos you already have, so there is no film crew and no disruption to the site. If you want real drone or on-site footage, we can quote that separately."],
+      ["Do you need to come to site?", "No. The adverts are made from photos you already have, so there is no film crew and no disruption to the site."],
       ["Can the advert show workers on site?", "Yes, if they appear in your own photos and you have their permission. We do not create realistic AI video of real, identifiable people without signed consent."],
       ["Can you show projects we have not built yet?", "We can show architectural plans or 3D renders you supply, clearly as plans. We do not invent finished projects or make it look like you built something you did not."],
       ["Can I use the video in a tender submission?", "Yes. After full payment you may use the final videos in your own marketing in South Africa, including on your website, in tender documents and in presentations."],
@@ -84,7 +84,7 @@ export const INDUSTRIES: Industry[] = [
     faqs: [
       ["Can the advert mention savings on electricity bills?", "Only savings you can back up for that system. Under our honest AI rules we do not add savings figures, guarantees or claims that you cannot support."],
       ["Can you show brands like the panels and inverters we install?", "Yes, as they appear in your own photos. We show products as they really are and do not suggest that a manufacturer endorses you unless you have that in writing."],
-      ["Do you need to visit an installation?", "No. We make the advert from your photos. Drone or on-site filming can be quoted separately if you want it."],
+      ["Do you need to visit an installation?", "No. We make the advert from your photos."],
       ["Which platforms are the adverts made for?", "Facebook, Instagram, TikTok, YouTube Shorts and WhatsApp Status. Signature Ads and up come in vertical, square-style 4:5 and landscape formats."],
     ],
     waMessage: "Hello VELD AND OAK. I run a solar installation business and would like an AI video advert made from our installation photos.",

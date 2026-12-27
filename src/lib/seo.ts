@@ -6,7 +6,7 @@ import { SITE } from "@/lib/site";
 
 export const DEFAULT_TITLE = "AI Video Production & Video Adverts in South Africa | VELD AND OAK";
 export const DEFAULT_DESCRIPTION =
-  "VELD AND OAK makes AI video adverts, reels and promo videos for South African businesses, plus photography and video production. Nationwide service from Bloemhof, North West. Adverts from R2,950.";
+  "VELD AND OAK makes AI video adverts, reels and promo videos for South African businesses, and runs their social media and ads. All done online, nationwide, from Bloemhof, North West. Adverts from R2,950.";
 
 type PageMetaInput = {
   title: string;

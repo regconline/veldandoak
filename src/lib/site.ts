@@ -17,13 +17,13 @@ export const SITE = {
   postal: "2660",
   country: "South Africa",
   fullAddress: "6 Keerom Straat, Coverdale, Bloemhof, 2660, North West, South Africa",
-  hours: "Monday to Friday 08:00 to 17:00. Weekend shoots by arrangement.",
+  hours: "Monday to Friday 08:00 to 17:00. We work online with businesses anywhere in South Africa.",
   tagline: "Visual stories. Crafted to last.",
-  category: "Video Production | Photography | Content Creation",
+  category: "AI Video Adverts | Social Media Management | Social Ads Management",
 };
 
 export const WA_MESSAGE =
-  "Hello VELD AND OAK. I would like to enquire about your photography, video production and content creation services.";
+  "Hello VELD AND OAK. I would like to enquire about your AI video adverts and social media services.";
 
 export function waLink(message: string = WA_MESSAGE) {
   return `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(message)}`;
@@ -68,6 +68,24 @@ export const SERVICE_CHOICES = [
 ] as const;
 export type ServiceChoice = (typeof SERVICE_CHOICES)[number];
 
+// The four services Veld and Oak sells. All are delivered online, with no visit to the client.
+export const ONLINE_SERVICES: { name: string; text: string; from: string; href: string; cta: string }[] = [
+  { name: "AI Video Adverts", text: "Finished video adverts and reels made from your own photos, for Facebook, Instagram, TikTok and WhatsApp.", from: "From R2,950 once-off", href: "/ai-video-ads#adverts", cta: "See advert prices" },
+  { name: "AI Content Studio", text: "A steady supply of ready-to-post videos every month, planned with you and made from your photos.", from: "From R8,950 a month", href: "/ai-video-ads#retainers", cta: "See monthly plans" },
+  { name: "Social Media Management", text: "We plan, design, post and reply on your pages, on 2 to 4 platforms.", from: "From R3,500 a month", href: "/social-media#management", cta: "See management prices" },
+  { name: "Social Ads Management", text: "We set up and run your Meta and TikTok adverts. Your ad budget goes straight to the platform.", from: "From R2,500 a month", href: "/social-media#ads", cta: "See ads prices" },
+];
+
+// What the quote form offers. Every service is delivered online; the value is the
+// matching database service, and the label is saved as the package name.
+export const ONLINE_TOPICS: { label: string; service: ServiceChoice }[] = [
+  { label: "AI video adverts", service: "Content Creation" },
+  { label: "AI content studio (monthly)", service: "Content Creation" },
+  { label: "Social media management", service: "Content Creation" },
+  { label: "Social ads management", service: "Content Creation" },
+  { label: "Something else", service: "Other" },
+];
+
 export function serviceForPackage(slug: string, category: string): ServiceChoice {
   if (slug === "event-photography" || slug === "event-highlight") return "Event Coverage";
   if (slug === "wedding-photography") return "Wedding Photography";
@@ -79,53 +97,53 @@ export function serviceForPackage(slug: string, category: string): ServiceChoice
 export const DEFAULT_CONTENT: Record<string, string> = {
   "content.home.hero_headline": "VISUAL STORIES. CRAFTED TO LAST.",
   "content.home.hero_text":
-    "Professional photography, cinematic video production and creative content that help businesses and brands stand out.",
-  "content.home.intro_heading": "More Than Just Pictures. More Than Just Videos.",
+    "AI video adverts, monthly content and social media management for South African businesses, made from the photos you already have. Everything is done online.",
+  "content.home.intro_heading": "Professional content. No shoot day needed.",
   "content.home.intro":
-    "At VELD AND OAK, we believe every business has a story worth telling. Our work is about capturing that story, shaping it into meaningful visual experiences and creating content that connects with the people who matter to your brand.\n\nFrom professional photography and cinematic video production to ongoing social media content, we help businesses communicate with confidence.",
+    "VELD AND OAK makes video adverts, reels and social media content for businesses across South Africa. You send us your photos, logo and details, and we turn them into content that is ready to post.\n\nWe also run your social media pages and your Meta and TikTok adverts every month, so your business keeps showing up without taking up your time. All of it is done online, so it does not matter where you are.",
   "content.home.cta_heading": "LET'S MAKE SOMETHING WORTH WATCHING.",
   "content.home.cta_text":
-    "Whether you need professional photography, a brand film or consistent monthly content, let's bring your vision to life.",
+    "Whether you need one advert, a month of content or someone to run your pages and ads, tell us what you need and we will quote it in writing.",
   "content.about.story":
-    "VELD AND OAK was built around a simple belief: good visual content should be intentional, professional and accessible to businesses that want to grow.\n\nInspired by the South African landscape and the enduring strength represented by the oak, we bring together photography, video production and content creation under one creative identity.\n\nWe work with businesses, professional firms, brands, event organisers and individuals to create visual content that communicates clearly and leaves a lasting impression.",
-  "content.about.vision": "To be the first call for businesses in our region that want professional, consistent visual content.",
+    "VELD AND OAK was built around a simple belief: good content should be professional, consistent and within reach of every business that wants to grow.\n\nInspired by the South African landscape and the enduring strength represented by the oak, we bring AI video adverts, monthly content and social media management together under one creative identity, delivered online to businesses anywhere in the country.\n\nWe work with businesses in every industry except healthcare, from construction and solar to retail, food, beauty, property and professional services.",
+  "content.about.vision": "To be the first call for South African businesses that want professional, consistent content and social media without the hassle.",
   "content.about.mission":
-    "To produce honest, well-crafted photos and videos on time, on brief and at fair prices, and to make content easy for busy business owners.",
+    "To deliver honest, well-crafted adverts and content on time, on brief and at fair prices, and to make social media easy for busy business owners.",
   "content.about.values":
-    "Craft over shortcuts.\nReliability over big promises.\nClear pricing.\nRespect for every person we photograph.",
+    "Craft over shortcuts.\nReliability over big promises.\nClear pricing.\nHonesty about what is made with AI.",
   "content.about.founder":
-    "Petrus Tlhomedi founded VELD AND OAK to give businesses and individuals a dependable, professional creative partner for photography, video and content.",
+    "Petrus Tlhomedi founded VELD AND OAK to give businesses a dependable, professional partner for video adverts, content and social media, delivered online.",
   "content.legal.privacy": "",
   "content.legal.terms": "",
 };
 
 export const AUDIENCES: { title: string; text: string }[] = [
   { title: "Small and medium-sized businesses", text: "Regular, professional content that makes a growing business look as capable as it is." },
-  { title: "Corporate organisations", text: "Company films, team portraits and corporate communication, planned and delivered to schedule." },
-  { title: "Professional firms", text: "Respectful, consistent imagery and video for law, accounting, engineering and other professional firms, with consent handled properly." },
-  { title: "Retail and product businesses", text: "Clean, consistent product images and short videos that support online and in-store sales." },
-  { title: "Restaurants and hospitality", text: "Food, spaces and atmosphere, photographed and filmed to invite people in." },
-  { title: "Event organisers and venues", text: "Event coverage and highlight films that capture the day and extend its reach." },
-  { title: "Couples and families", text: "Weddings, couple and family portraits made with patience and care." },
-  { title: "Personal brands and entrepreneurs", text: "Headshots, brand shoots and short-form video that put a face to your work." },
+  { title: "Construction and building companies", text: "Adverts and posts made from your site photos, so your best projects keep winning work." },
+  { title: "Solar and electrical installers", text: "Clear adverts that show your installations and bring in enquiries from homeowners and businesses." },
+  { title: "Professional firms", text: "Steady, professional social media for law, accounting, engineering and other professional firms." },
+  { title: "Retail and product businesses", text: "Product adverts and reels that support online and in-store sales." },
+  { title: "Restaurants and hospitality", text: "Menu, special and venue adverts that bring people through the door." },
+  { title: "Property and real estate", text: "Listing videos and social posts made from your property photos." },
+  { title: "Personal brands and entrepreneurs", text: "Short-form video and steady posting that put your work in front of the right people." },
 ];
 
 export const PROCESS_STEPS = [
-  { n: "01", title: "DISCOVER", text: "We understand your business, objectives, audience and creative direction.", detail: "A short call or meeting to learn what you do, who you want to reach and how the content will be used. You tell us about the look and feel you like." },
-  { n: "02", title: "PLAN", text: "We develop a brief, shot list, production schedule and creative approach.", detail: "Locations, people, props, timing and permissions are agreed in advance. For video we outline the story; for retainers we build the monthly content calendar." },
-  { n: "03", title: "BOOK", text: "We issue a quotation and agreement and secure the booking with a deposit.", detail: "You receive a written quotation after we review your project. A 50% deposit secures the date, and the agreement sets out deliverables, revisions and usage rights." },
-  { n: "04", title: "CREATE", text: "We execute the shoot with professional equipment, lighting and sound.", detail: "We arrive prepared, work to the shot list and look after the people in front of the camera. Where individuals are identifiable, releases are collected." },
-  { n: "05", title: "REFINE", text: "We edit, colour-grade and prepare the final content.", detail: "Photos are selected, retouched and graded. Video is edited, graded and mixed. Revision rounds are included where your package specifies them." },
-  { n: "06", title: "DELIVER", text: "You receive your completed work through an online gallery or download link.", detail: "Files are delivered in web and print sizes, or in the formats agreed for video. Usage rights are confirmed in your client agreement." },
+  { n: "01", title: "DISCOVER", text: "We learn about your business, your goals, your audience and the look you like.", detail: "A short call or WhatsApp chat to understand what you do, who you want to reach and where the content will be used." },
+  { n: "02", title: "PLAN", text: "We agree the brief, the package and, for monthly work, the content calendar.", detail: "You send your photos, logo, colours and any videos you already have. For monthly packages we plan the month's posts and send the calendar for your approval." },
+  { n: "03", title: "BOOK", text: "We issue a quotation and agreement and start once they are signed.", detail: "You receive a written quotation. Once-off work starts after a 50% deposit, and monthly packages are paid in advance. The agreement sets out deliverables, revisions and usage rights." },
+  { n: "04", title: "CREATE", text: "We make your adverts and content from the material you send us.", detail: "We edit, animate and write the content online. Nobody needs to visit your business, and there is no shoot day." },
+  { n: "05", title: "REFINE", text: "You review a preview and we make the agreed changes.", detail: "Revision rounds are included where your package specifies them." },
+  { n: "06", title: "DELIVER", text: "You receive finished files by download link, or we post them for you.", detail: "Files come in the formats agreed for each platform. If your package includes management, we schedule and post the content on your pages." },
 ];
 
 export const DEFAULT_PRIVACY = `Draft for legal review before publication.
 
 1. Who we are
-VELD AND OAK (Pty) Ltd (registration number ${SITE.registration}) is a South African video production, photography and content creation company based at ${SITE.fullAddress}. We are the responsible party for personal information collected through this website.
+VELD AND OAK (Pty) Ltd (registration number ${SITE.registration}) is a South African content creation and social media company based at ${SITE.fullAddress}. We are the responsible party for personal information collected through this website.
 
 2. Information we collect
-When you submit a quotation request, booking request or contact form we collect your name, organisation, email address, phone number, project details, preferred dates and locations, and any reference files you choose to upload. We also record your consent and a one-way hashed form of your IP address to prevent abuse. If you accept analytics cookies, we collect anonymised usage statistics.
+When you submit a quotation request, booking request or contact form we collect your name, organisation, email address, phone number, project details, preferred dates, and any reference files you choose to upload. We also record your consent and a one-way hashed form of your IP address to prevent abuse. If you accept analytics cookies, we collect anonymised usage statistics.
 
 3. Why we collect it
 We use your information to respond to your enquiry, prepare quotations, manage bookings and projects, deliver completed work, send service-related emails, keep records required by law, and protect the website from abuse.
@@ -140,7 +158,7 @@ Only authorised staff. We use service providers to host the website, store data 
 Enquiries and bookings are kept for as long as needed to respond, deliver services and meet legal and accounting obligations. Enquiries that do not lead to a project are deleted or anonymised after a reasonable period.
 
 7. Photographs and video
-Where identifiable people appear in photographs or video we obtain consent or a signed model release, and parental or guardian consent for minors. We do not publish identifiable client images or footage without permission.
+We make content from photographs and video that clients send us. Clients confirm that they have permission to use them, including the consent of any identifiable people, and parental or guardian consent for minors. We do not publish identifiable client images or footage without permission.
 
 8. Your rights
 You may ask to access, correct or delete your personal information, object to its processing, or withdraw consent, as provided by the Protection of Personal Information Act, 2013 (POPIA). You may also complain to the Information Regulator.
@@ -150,29 +168,26 @@ ${SITE.email}, ${SITE.phone}.`;
 
 export const DEFAULT_TERMS = `Draft for legal review before publication.
 
-1. Quotations and bookings
-All requests are reviewed before a formal quotation is issued. A booking is confirmed only when we approve it in writing and the deposit is received. A selected date is not reserved until then.
+1. Quotations
+All requests are reviewed before a formal quotation is issued. Work starts only once we confirm it in writing and the first payment is received.
 
 2. Prices and payment
-Prices are in South African Rand. VELD AND OAK is not VAT-registered, so no VAT is added. Projects require a 50% deposit to secure the date, and the balance is payable before final delivery or on the agreed date. Monthly retainers are billed in advance and have a three-month minimum commitment.
+Prices are in South African Rand. VELD AND OAK is not VAT-registered, so no VAT is added. Once-off projects require a 50% deposit before work starts, and the balance is payable before final files are delivered. Monthly packages are billed in advance and have a three-month minimum commitment. Advertising budgets are paid by the client directly to the platform.
 
 3. Revisions
-Two revision rounds are included where specified. Additional revisions are billed separately.
+Revision rounds are included where specified. Additional revisions are billed separately.
 
-4. Travel
-Travel outside our home area is billed at cost plus a handling fee.
+4. How we work
+All our services are delivered online. We make content from the photographs, video, logos and information that clients send us, and we do not visit client premises.
 
 5. Usage rights and copyright
 Usage rights are set out in your client agreement. Wider or exclusive usage rights may require additional pricing. Unless agreed otherwise in writing, VELD AND OAK retains copyright in the work it creates.
 
-6. Cancellation and rescheduling
-Cancellation and rescheduling terms are set out in your client agreement. Deposits may be non-refundable inside the agreed notice window.
+6. Cancellation
+Cancellation terms are set out in your client agreement. Deposits may be non-refundable once work has started.
 
-7. Consent and releases
-Clients are responsible for ensuring that people appearing in commissioned work have given any consent required for the intended use, unless VELD AND OAK collects releases as part of the agreed scope.
+7. Consent and material supplied by the client
+Clients are responsible for ensuring that they own or may use the material they send us, and that people appearing in it have given any consent required for the intended use.
 
-8. Specialist services
-Services such as aerial photography and videography are subject to availability and are delivered through appropriately licensed partners. VELD AND OAK does not itself offer these services unless and until it confirms the required approvals.
-
-9. Governing law
+8. Governing law
 These terms are governed by the laws of the Republic of South Africa.`;

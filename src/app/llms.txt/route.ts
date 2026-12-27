@@ -11,7 +11,7 @@ export function GET() {
   const pk = (list: typeof AI_ADVERTS) => list.map((p) => `- ${p.name}: ${p.price}${p.unit ? " " + p.unit : ""}. ${p.oneLine}`).join("\n");
   const body = `# ${SITE.name}
 
-> ${SITE.legalName} is a South African company that makes AI video adverts, reels and promo videos for businesses from their own photos, and also offers photography, video production and monthly content creation. Based in ${SITE.city}, ${SITE.province}, and serving businesses anywhere in South Africa online.
+> ${SITE.legalName} is a South African company that makes AI video adverts, reels and promo videos for businesses from their own photos, monthly content, and runs social media pages and Meta and TikTok adverts. Every service is delivered online; it does not offer photography or film shoots. Based in ${SITE.city}, ${SITE.province}, and serving businesses anywhere in South Africa.
 
 - Registered company: ${SITE.legalName}, CIPC registration ${SITE.registration}, registered ${SITE.registeredOn}.
 - Address: ${SITE.fullAddress}.
@@ -52,8 +52,8 @@ ${AI_FAQS.map(([q, a]) => `- ${q} ${a}`).join("\n")}
 - [AI Video Ads and prices](${u}/ai-video-ads): all AI advert packages, add-ons and studio terms
 ${INDUSTRIES.map((i) => `- [${i.title}](${u}/ai-video-ads/${i.slug}): ${i.description}`).join("\n")}
 - [Social media and ads management](${u}/social-media): monthly social media management and Meta and TikTok ads packages
-- [Services](${u}/services): photography, video production and content creation
-- [Packages and pricing](${u}/packages): photography, video and retainer prices
+- [Services](${u}/services): the four online services
+- [Packages and pricing](${u}/packages): all prices and pricing terms
 - [Get a quote](${u}/quote)
 - [Contact](${u}/contact)
 - [About](${u}/about)

@@ -7,7 +7,7 @@ export const revalidate = 3600;
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const u = siteUrl();
   const [services, portfolio, posts] = await Promise.all([getServices(), SHOW_PORTFOLIO ? getPortfolio() : Promise.resolve([]), getPosts()]);
-  const fixed = ["", "/about", "/services", "/ai-video-ads", "/social-media", ...(SHOW_PORTFOLIO ? ["/portfolio"] : []), "/packages", "/process", "/contact", "/quote", "/book", "/journal", "/privacy-policy", "/terms"];
+  const fixed = ["", "/about", "/services", "/ai-video-ads", "/social-media", ...(SHOW_PORTFOLIO ? ["/portfolio"] : []), "/packages", "/process", "/contact", "/quote", "/journal", "/privacy-policy", "/terms"];
   const now = new Date();
   const prio = (p: string) => (p === "" || p === "/ai-video-ads" ? 1 : ["/services", "/social-media", "/packages", "/quote", "/contact"].includes(p) ? 0.8 : 0.6);
   return [

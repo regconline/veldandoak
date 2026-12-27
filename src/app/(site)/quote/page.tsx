@@ -6,7 +6,7 @@ import { getPackages } from "@/lib/data";
 import { findStudioPackage } from "@/lib/aiStudio";
 import { SOCIAL_ADS, SOCIAL_MANAGEMENT } from "@/lib/socialPackages";
 
-export const metadata: Metadata = pageMeta({ title: "Get a Quote", description: "Request a written quote for an AI video advert, social media or ads management, video production, photography or monthly content from VELD AND OAK.", path: "/quote" });
+export const metadata: Metadata = pageMeta({ title: "Get a Quote", description: "Request a written quote for an AI video advert, monthly content, social media management or ads management from VELD AND OAK. All delivered online.", path: "/quote" });
 export const dynamic = "force-dynamic";
 
 export default async function Quote({ searchParams }: { searchParams: Promise<{ package?: string; studio?: string }> }) {

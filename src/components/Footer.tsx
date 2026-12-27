@@ -11,7 +11,7 @@ export function Footer({ social = {} as Record<string, string> }) {
       <div className="container-x py-16 grid gap-12 md:grid-cols-12">
         <div className="md:col-span-4">
           <Image src="/brand/logo-full.png" alt="VELD AND OAK" width={1123} height={790} style={{ width: 170, height: "auto" }} />
-          <p className="mt-5 text-sm leading-relaxed max-w-xs">AI Video Adverts | Video Production | Photography | Content Creation</p>
+          <p className="mt-5 text-sm leading-relaxed max-w-xs">AI Video Adverts | Monthly Content | Social Media | Ads Management. All online.</p>
           <p className="mt-2 text-sm text-muted">Based in North West. Available across South Africa.</p>
         </div>
         <div className="md:col-span-3">
@@ -22,7 +22,6 @@ export function Footer({ social = {} as Record<string, string> }) {
             <li><Link className="hover:text-white" href="/ai-video-ads/solar">AI adverts for solar installers</Link></li>
             <li><Link className="hover:text-white" href="/journal">The Creative Journal</Link></li>
             <li><Link className="hover:text-white" href="/quote">Get a Quote</Link></li>
-            <li><Link className="hover:text-white" href="/book">Book a Session</Link></li>
           </ul>
         </div>
         <div className="md:col-span-5">

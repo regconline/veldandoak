@@ -47,12 +47,12 @@ export default async function ServicePage({ params }: P) {
           </Reveal>
         </div>
       </section>
-      {(slug === "video-production" || slug === "content-creation") && (
+      {slug === "content-creation" && (
         <section className="pb-16">
           <div className="container-x">
             <Link href="/ai-video-ads" data-track={`ai_from_${slug}`} className="block bg-charcoal text-ivory on-dark p-8 md:p-10 hover:bg-coal transition-colors">
               <p className="eyebrow mb-3">AI Content Studio</p>
-              <p className="text-2xl md:text-3xl">Need an advert without a film shoot? We make AI video adverts from your photos, from R2,950. →</p>
+              <p className="text-2xl md:text-3xl">See our monthly content plans from R8,950 a month, and social media management from R3,500 a month. →</p>
             </Link>
           </div>
         </section>

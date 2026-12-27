@@ -10,7 +10,7 @@ export const metadata: Metadata = pageMeta({ title: "Our Process", description: 
 export default function Process() {
   return (
     <>
-      <PageHero eyebrow="Our process" title="Good content starts long before the camera rolls." text="A clear six-step process so you always know what happens next." />
+      <PageHero eyebrow="Our process" title="Good content starts with a clear plan." text="Six clear steps, all done online, so you always know what happens next." />
       <section className="py-20">
         <div className="container-x max-w-4xl">
           {PROCESS_STEPS.map((s, i) => (

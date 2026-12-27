@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import { PageHero } from "@/components/PageHero";
-import { PackageTabs } from "@/components/PackageTabs";
 import { CtaBand } from "@/components/CtaBand";
 import { AiStudioTeaser } from "@/components/AiStudioTeaser";
 import { SocialTeaser } from "@/components/SocialTeaser";
-import { getPackages, getSettings } from "@/lib/data";
+import { getSettings } from "@/lib/data";
 
-export const metadata: Metadata = pageMeta({ title: "Packages & Pricing", description: "Prices for AI video adverts, photography, video production and monthly content plans from VELD AND OAK. In South African Rand, with no VAT added. Every project is confirmed in writing.", path: "/packages" });
+export const metadata: Metadata = pageMeta({ title: "Packages & Pricing", description: "Prices for AI video adverts, monthly content plans, social media management and ads management from VELD AND OAK. All done online. In South African Rand, with no VAT added.", path: "/packages" });
 export const revalidate = 60;
 
 function termsOf(v: unknown): string[] {
@@ -17,12 +16,11 @@ function termsOf(v: unknown): string[] {
 }
 
 export default async function Packages() {
-  const [packages, settings] = await Promise.all([getPackages(), getSettings()]);
+  const settings = await getSettings();
   const terms = termsOf(settings["pricing.terms"]);
   return (
     <>
-      <PageHero eyebrow="Packages & pricing" title="Clear pricing. No surprises." text="These are starting guides in South African Rand. Every project is reviewed and confirmed in a written quotation." />
-      <section className="py-20"><div className="container-x"><PackageTabs packages={packages} /></div></section>
+      <PageHero eyebrow="Packages & pricing" title="Clear pricing. No surprises." text="Every service is delivered online, anywhere in South Africa. Prices are in South African Rand and every project is confirmed in a written quotation." />
       <AiStudioTeaser />
       <SocialTeaser />
       {terms.length > 0 && (

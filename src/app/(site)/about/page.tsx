@@ -8,7 +8,7 @@ import { content, getSettings } from "@/lib/data";
 import { AUDIENCES, SITE } from "@/lib/site";
 import { paragraphs } from "@/lib/util";
 
-export const metadata: Metadata = pageMeta({ title: "About Us", description: "VELD AND OAK (Pty) Ltd is a South African AI video production, photography and content creation company based in Bloemhof, North West, working with businesses nationwide.", path: "/about" });
+export const metadata: Metadata = pageMeta({ title: "About Us", description: "VELD AND OAK (Pty) Ltd is a South African AI video advert, content creation and social media company based in Bloemhof, North West, working with businesses nationwide.", path: "/about" });
 export const revalidate = 60;
 
 const SYMBOLS = [
@@ -23,7 +23,7 @@ export default async function About() {
   const s = await getSettings();
   return (
     <>
-      <PageHero eyebrow="About us" title="Rooted in the veld. Built to last." text="Photography, video production and content creation under one creative identity." />
+      <PageHero eyebrow="About us" title="Rooted in the veld. Built to last." text="AI video adverts, content and social media management, delivered online." />
       <section className="py-24">
         <div className="container-x grid md:grid-cols-12 gap-12">
           <Reveal className="md:col-span-5"><p className="eyebrow mb-4">Our story</p><h2 className="text-4xl md:text-5xl">A simple belief about good content.</h2></Reveal>
