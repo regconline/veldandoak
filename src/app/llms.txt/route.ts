@@ -1,5 +1,6 @@
 import { AI_ADVERTS, REEL_PACKS, STUDIO_RETAINERS } from "@/lib/aiStudio";
 import { AI_FAQS, INDUSTRIES } from "@/lib/aiIndustries";
+import { SOCIAL_ADS, SOCIAL_MANAGEMENT } from "@/lib/socialPackages";
 import { SITE, siteUrl } from "@/lib/site";
 
 // Plain-language summary of the business for AI assistants and AI search (llmstxt.org format).
@@ -36,12 +37,21 @@ ${pk(STUDIO_RETAINERS)}
 - No made-up testimonials, reviews or celebrity endorsements.
 - Products are shown as they really are. Health, money and similar claims must be backed by the client.
 
+## Social media management (monthly)
+${pk(SOCIAL_MANAGEMENT)}
+
+## Social ads management on Meta and TikTok (monthly fee, ad budget extra)
+${pk(SOCIAL_ADS)}
+- The client pays the ad budget straight to Meta or TikTok with their own card. AI video adverts are an add-on to any ads package.
+- ${SITE.name} works with businesses outside healthcare.
+
 ## Common questions
 ${AI_FAQS.map(([q, a]) => `- ${q} ${a}`).join("\n")}
 
 ## Pages
 - [AI Video Ads and prices](${u}/ai-video-ads): all AI advert packages, add-ons and studio terms
 ${INDUSTRIES.map((i) => `- [${i.title}](${u}/ai-video-ads/${i.slug}): ${i.description}`).join("\n")}
+- [Social media and ads management](${u}/social-media): monthly social media management and Meta and TikTok ads packages
 - [Services](${u}/services): photography, video production and content creation
 - [Packages and pricing](${u}/packages): photography, video and retainer prices
 - [Get a quote](${u}/quote)

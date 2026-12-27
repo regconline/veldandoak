@@ -4,6 +4,7 @@ import { PageHero } from "@/components/PageHero";
 import { PackageTabs } from "@/components/PackageTabs";
 import { CtaBand } from "@/components/CtaBand";
 import { AiStudioTeaser } from "@/components/AiStudioTeaser";
+import { SocialTeaser } from "@/components/SocialTeaser";
 import { getPackages, getSettings } from "@/lib/data";
 
 export const metadata: Metadata = pageMeta({ title: "Packages & Pricing", description: "Prices for AI video adverts, photography, video production and monthly content plans from VELD AND OAK. In South African Rand, with no VAT added. Every project is confirmed in writing.", path: "/packages" });
@@ -23,6 +24,7 @@ export default async function Packages() {
       <PageHero eyebrow="Packages & pricing" title="Clear pricing. No surprises." text="These are starting guides in South African Rand. Every project is reviewed and confirmed in a written quotation." />
       <section className="py-20"><div className="container-x"><PackageTabs packages={packages} /></div></section>
       <AiStudioTeaser />
+      <SocialTeaser />
       {terms.length > 0 && (
         <section className="bg-sand py-20">
           <div className="container-x max-w-4xl">

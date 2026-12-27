@@ -11,14 +11,14 @@ export function faqSchema(faqs: [string, string][]) {
   };
 }
 
-export function studioServiceSchema({ name, description, path, packages, audience }: { name: string; description: string; path: string; packages: StudioPackage[]; audience?: string }) {
+export function studioServiceSchema({ name, description, path, packages, audience, serviceType = "AI video production" }: { name: string; description: string; path: string; packages: StudioPackage[]; audience?: string; serviceType?: string }) {
   const u = siteUrl();
   return {
     "@context": "https://schema.org",
     "@type": "Service",
     "@id": `${u}${path}#service`,
     name,
-    serviceType: "AI video production",
+    serviceType,
     description,
     url: `${u}${path}`,
     provider: { "@id": `${u}/#business` },

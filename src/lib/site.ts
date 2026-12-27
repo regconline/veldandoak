@@ -47,6 +47,7 @@ const ALL_NAV: { href: string; label: string; short?: string }[] = [
   { href: "/about", label: "About Us" },
   { href: "/services", label: "Services" },
   { href: "/ai-video-ads", label: "AI Video Ads", short: "AI Ads" },
+  { href: "/social-media", label: "Social Media & Ads", short: "Social & Ads" },
   { href: "/portfolio", label: "Portfolio" },
   { href: "/packages", label: "Packages & Pricing" },
   { href: "/process", label: "Our Process" },

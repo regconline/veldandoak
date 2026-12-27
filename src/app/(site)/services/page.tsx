@@ -5,6 +5,7 @@ import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
 import { CtaBand } from "@/components/CtaBand";
 import { AiStudioTeaser } from "@/components/AiStudioTeaser";
+import { SocialTeaser } from "@/components/SocialTeaser";
 import { getServices } from "@/lib/data";
 
 export const metadata: Metadata = pageMeta({ title: "Services", description: "AI video adverts, video production, photography and content creation for businesses across South Africa, from VELD AND OAK in Bloemhof, North West.", path: "/services" });
@@ -32,6 +33,7 @@ export default async function Services() {
         </div>
       </section>
       <AiStudioTeaser />
+      <SocialTeaser />
       {spec && (
         <section className="bg-sand py-20">
           <div className="container-x max-w-4xl">

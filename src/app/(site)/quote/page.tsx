@@ -4,14 +4,18 @@ import { PageHero } from "@/components/PageHero";
 import { QuoteForm } from "@/components/QuoteForm";
 import { getPackages } from "@/lib/data";
 import { findStudioPackage } from "@/lib/aiStudio";
+import { SOCIAL_ADS, SOCIAL_MANAGEMENT } from "@/lib/socialPackages";
 
-export const metadata: Metadata = pageMeta({ title: "Get a Quote", description: "Request a written quote for an AI video advert, video production, photography or monthly content from VELD AND OAK.", path: "/quote" });
+export const metadata: Metadata = pageMeta({ title: "Get a Quote", description: "Request a written quote for an AI video advert, social media or ads management, video production, photography or monthly content from VELD AND OAK.", path: "/quote" });
 export const dynamic = "force-dynamic";
 
 export default async function Quote({ searchParams }: { searchParams: Promise<{ package?: string; studio?: string }> }) {
   const [packages, sp] = await Promise.all([getPackages(), searchParams]);
-  const studio = findStudioPackage(sp.studio);
-  const studioNote = studio ? `AI Content Studio: ${studio.name} (${studio.price}${studio.unit ? " " + studio.unit : ""}). ` : undefined;
+  const social = SOCIAL_MANAGEMENT.find((p) => p.slug === sp.studio);
+  const ads = SOCIAL_ADS.find((p) => p.slug === sp.studio);
+  const studio = social || ads || findStudioPackage(sp.studio);
+  const group = social ? "Social Media Management" : ads ? "Social Ads Management" : "AI Content Studio";
+  const studioNote = studio ? `${group}: ${studio.name} (${studio.price}${studio.unit ? " " + studio.unit : ""}). ` : undefined;
   return (
     <>
       <PageHero eyebrow="Get a quote" title="Tell us about your project." text="Five short steps. We review every request and reply with a written quotation. Nothing is priced automatically." />
