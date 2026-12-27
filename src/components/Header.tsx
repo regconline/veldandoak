@@ -25,10 +25,10 @@ export function Header() {
         <Link href="/" aria-label="VELD AND OAK home" className="shrink-0">
           <Image src="/brand/logo-wordmark.png" alt="VELD AND OAK" width={1067} height={166} style={{ width: 168, height: "auto" }} priority />
         </Link>
-        <nav aria-label="Primary" className="hidden lg:flex items-center gap-5">
+        <nav aria-label="Primary" className="hidden lg:flex items-center gap-3.5 xl:gap-5">
           {NAV.map((n) => (
             <Link key={n.href} href={n.href} aria-current={active(n.href) ? "page" : undefined}
-              className={`whitespace-nowrap text-[0.72rem] font-medium uppercase tracking-[0.16em] transition-colors ${active(n.href) ? "text-orange" : "text-ivory/85 hover:text-white"}`}>
+              className={`whitespace-nowrap text-[0.72rem] font-medium uppercase tracking-[0.12em] xl:tracking-[0.16em] transition-colors ${active(n.href) ? "text-orange" : "text-ivory/85 hover:text-white"}`}>
               {n.short ?? n.label}
             </Link>
           ))}
