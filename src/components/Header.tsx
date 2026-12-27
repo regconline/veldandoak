@@ -28,7 +28,7 @@ export function Header() {
         <nav aria-label="Primary" className="hidden lg:flex items-center gap-5">
           {NAV.map((n) => (
             <Link key={n.href} href={n.href} aria-current={active(n.href) ? "page" : undefined}
-              className={`text-[0.72rem] font-medium uppercase tracking-[0.16em] transition-colors ${active(n.href) ? "text-orange" : "text-ivory/85 hover:text-white"}`}>
+              className={`whitespace-nowrap text-[0.72rem] font-medium uppercase tracking-[0.16em] transition-colors ${active(n.href) ? "text-orange" : "text-ivory/85 hover:text-white"}`}>
               {n.short ?? n.label}
             </Link>
           ))}
