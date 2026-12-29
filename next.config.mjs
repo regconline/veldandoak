@@ -29,6 +29,8 @@ const nextConfig = {
     // social media and ads packages were replaced by three packages on /packages.
     return [
       { source: "/services/:slug", destination: "/services", permanent: false },
+      { source: "/ai-video-ads/construction", destination: "/construction", permanent: true },
+      { source: "/ai-video-ads/solar", destination: "/solar", permanent: true },
       { source: "/ai-video-ads", destination: "/packages#video-adverts", permanent: false },
       { source: "/ai-video-ads/:path*", destination: "/packages", permanent: false },
       { source: "/social-media", destination: "/packages", permanent: false },

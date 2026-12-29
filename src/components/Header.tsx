@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { NAV } from "@/lib/site";
+import { DESKTOP_NAV, NAV } from "@/lib/site";
 
 export function Header() {
   const path = usePathname();
@@ -26,7 +26,7 @@ export function Header() {
           <Image src="/brand/logo-wordmark.png" alt="VELD AND OAK" width={1067} height={166} style={{ width: 168, height: "auto" }} priority />
         </Link>
         <nav aria-label="Primary" className="hidden lg:flex items-center gap-3.5 xl:gap-5">
-          {NAV.map((n) => (
+          {DESKTOP_NAV.map((n) => (
             <Link key={n.href} href={n.href} aria-current={active(n.href) ? "page" : undefined}
               className={`whitespace-nowrap text-[0.72rem] font-medium uppercase tracking-[0.12em] xl:tracking-[0.16em] transition-colors ${active(n.href) ? "text-orange" : "text-ivory/85 hover:text-white"}`}>
               {n.short ?? n.label}

@@ -10,6 +10,7 @@ import { SampleFrame } from "@/components/SampleFrame";
 import { content, getPortfolio, getSettings, getTestimonials } from "@/lib/data";
 import { PROCESS_STEPS, SHOW_PORTFOLIO } from "@/lib/site";
 import { PARTS } from "@/lib/packages";
+import { INDUSTRIES } from "@/lib/industries";
 import { SAMPLE_PORTFOLIO } from "@/lib/samples";
 import { publicStorageUrl } from "@/lib/supabase/server";
 import { paragraphs } from "@/lib/util";
@@ -24,6 +25,21 @@ export default async function Home() {
   return (
     <>
       <Hero headline={content(settings, "content.home.hero_headline")} text={content(settings, "content.home.hero_text")} videoUrl={hero.video_url || undefined} />
+
+      <section className="py-20 bg-sand" aria-labelledby="who-heading">
+        <div className="container-x">
+          <Reveal><p className="eyebrow mb-4">Who we work with</p><h2 id="who-heading" className="text-4xl md:text-5xl max-w-3xl">Two industries. Anywhere in South Africa.</h2></Reveal>
+          <div className="mt-10 grid md:grid-cols-2 gap-5">
+            {INDUSTRIES.map((i) => (
+              <Link key={i.slug} href={`/${i.slug}`} data-track={`home_${i.slug}`} className="group block bg-ivory border border-charcoal/15 p-8 md:p-10 hover:border-orange-deep transition-colors">
+                <h3 className="text-3xl md:text-4xl">{i.slug === "construction" ? "Construction companies" : "Solar installers"}</h3>
+                <p className="mt-3 text-charcoal/75 leading-relaxed">{i.intro.split(". ")[0]}.</p>
+                <span className="mt-6 inline-block text-xs font-semibold tracking-[0.18em] uppercase text-orange-deep group-hover:underline">See how we help {i.name} →</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
 
       <section className="py-24 md:py-32">
         <div className="container-x grid md:grid-cols-12 gap-12">

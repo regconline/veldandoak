@@ -5,7 +5,7 @@ import { ContactForm } from "@/components/ContactForm";
 import { SITE, waLink } from "@/lib/site";
 import { getSettings } from "@/lib/data";
 
-export const metadata: Metadata = pageMeta({ title: "Contact", description: "Contact VELD AND OAK about websites, Google listings, social media and adverts that bring in more calls and jobs. Call or WhatsApp +27 61 308 7018, or send a message. Serving businesses across South Africa.", path: "/contact" });
+export const metadata: Metadata = pageMeta({ title: "Contact", description: "Contact VELD AND OAK about websites, Google listings, social media and adverts for construction companies and solar installers. Call or WhatsApp +27 61 308 7018, or send a message. Serving businesses across South Africa.", path: "/contact" });
 export const revalidate = 60;
 
 export default async function Contact() {

@@ -19,7 +19,7 @@ export const SITE = {
   fullAddress: "6 Keerom Straat, Coverdale, Bloemhof, 2660, North West, South Africa",
   hours: "Monday to Friday 08:00 to 17:00. We work online with businesses anywhere in South Africa.",
   tagline: "Visual stories. Crafted to last.",
-  category: "Websites | Google Business Profile | Social Media | Adverts for construction companies and solar installers",
+  category: "Marketing for construction companies and solar installers",
 };
 
 export const WA_MESSAGE =
@@ -42,17 +42,19 @@ export function siteUrl() {
 // menu link, homepage "Selected projects" section and sitemap entries. Admin is unaffected.
 export const SHOW_PORTFOLIO = false;
 
-const ALL_NAV: { href: string; label: string; short?: string }[] = [
-  { href: "/", label: "Home" },
+const ALL_NAV: { href: string; label: string; short?: string; mobileOnly?: boolean }[] = [
+  { href: "/", label: "Home", mobileOnly: true },
+  { href: "/construction", label: "Construction" },
+  { href: "/solar", label: "Solar" },
   { href: "/about", label: "About Us", short: "About" },
   { href: "/services", label: "Services" },
   { href: "/portfolio", label: "Portfolio" },
   { href: "/packages", label: "Packages & Pricing", short: "Pricing" },
-  { href: "/process", label: "Our Process", short: "Process" },
   { href: "/contact", label: "Contact" },
 ];
 
 export const NAV = ALL_NAV.filter((n) => SHOW_PORTFOLIO || n.href !== "/portfolio");
+export const DESKTOP_NAV = NAV.filter((n) => !n.mobileOnly);
 
 // Must match the values accepted by public.submit_enquiry / public.submit_booking
 export const SERVICE_CHOICES = [
@@ -83,9 +85,9 @@ export function serviceForPackage(slug: string, category: string): ServiceChoice
 }
 
 export const DEFAULT_CONTENT: Record<string, string> = {
-  "content.home.hero_headline": "MORE CALLS. MORE PAYING JOBS.",
+  "content.home.hero_headline": "MORE JOBS FOR BUILDERS AND SOLAR INSTALLERS.",
   "content.home.hero_text":
-    "We set up your website, Google listing, social media and adverts, and keep them working every month, so customers find you and call you. You stay on site. We handle the rest.",
+    "We run the website, Google listing, social media and adverts for construction companies and solar installers across South Africa, so customers find you and call. You stay on site. We handle the rest.",
   "content.home.intro_heading": "You do the work. We bring the jobs.",
   "content.home.intro":
     "Construction companies and solar installers are on site all day. There is no time to post, run adverts or chase every enquiry, and good jobs go to whoever answers first.\n\nWe build your website, get your Google listing working, post on your Facebook and Instagram, run your adverts and keep every lead in one list with WhatsApp follow-ups. You send us photos of your builds and installations on WhatsApp. We do the rest online, anywhere in South Africa.",
@@ -93,7 +95,7 @@ export const DEFAULT_CONTENT: Record<string, string> = {
   "content.home.cta_text":
     "Tell us what you do and where you work. We will tell you which package fits and confirm it in writing.",
   "content.about.story":
-    "VELD AND OAK was built around a simple belief: a business that does good work should never be short of customers.\n\nInspired by the South African landscape and the enduring strength represented by the oak, we run the websites, Google listings, social media and adverts that bring businesses their calls and jobs, online, anywhere in the country.\n\nWe work only with construction companies and solar installers, anywhere in South Africa.",
+    "VELD AND OAK was built around a simple belief: a business that does good work should never be short of customers.\n\nInspired by the South African landscape and the enduring strength represented by the oak, we run the websites, Google listings, social media and adverts that bring businesses their calls and jobs, online, anywhere in the country.\n\nWe work with two kinds of business only: construction companies and solar installers, anywhere in South Africa. Focusing on two industries means we know what your customers look for and how they choose.",
   "content.about.vision": "To be the first call for South African construction companies and solar installers that want more paying work without the hassle.",
   "content.about.mission":
     "To bring our clients real enquiries through honest, well-run websites, listings and adverts, so busy owners can stay on the job.",

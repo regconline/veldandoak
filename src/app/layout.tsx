@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   title: { default: DEFAULT_TITLE, template: "%s | VELD AND OAK" },
   description: DEFAULT_DESCRIPTION,
   applicationName: SITE.name,
-  keywords: ["marketing for construction companies South Africa", "marketing for solar installers South Africa", "websites for builders", "Google Business Profile for contractors", "Facebook ads for construction companies", "leads for solar installers"],
+  keywords: ["marketing for construction companies", "construction company marketing South Africa", "builder marketing", "solar installer marketing", "solar company marketing South Africa", "websites for builders", "Google Business Profile for builders", "Facebook adverts for solar installers"],
   authors: [{ name: SITE.legalName }],
   creator: SITE.legalName,
   publisher: SITE.legalName,

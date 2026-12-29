@@ -31,8 +31,8 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
     openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "08:00", closes: "17:00" }],
     address: { "@type": "PostalAddress", streetAddress: SITE.street, addressLocality: SITE.city, addressRegion: SITE.province, postalCode: SITE.postal, addressCountry: "ZA" },
     areaServed: { "@type": "Country", name: "South Africa" },
-    knowsAbout: ["Websites for small businesses", "Google Business Profile", "Social media management", "Facebook and Instagram advertising", "Google Ads", "TikTok advertising", "Video adverts", "Lead follow-up"],
-    makesOffer: { "@type": "Offer", itemOffered: { "@id": `${u}/packages#service` } },
+    knowsAbout: ["Marketing for construction companies", "Marketing for solar installers", "Websites for builders", "Google Business Profile", "Social media management", "Facebook and Instagram advertising", "Google Ads", "TikTok advertising", "Video adverts", "Lead follow-up"],
+    makesOffer: [{ "@type": "Offer", itemOffered: { "@id": `${u}/construction#service` } }, { "@type": "Offer", itemOffered: { "@id": `${u}/solar#service` } }],
     founder: { "@type": "Person", name: SITE.director },
     ...(sameAs.length ? { sameAs } : {}),
   };

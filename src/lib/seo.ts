@@ -4,9 +4,9 @@ import { SITE } from "@/lib/site";
 // Shared search and social metadata for every public page.
 // Titles get " | VELD AND OAK" added by the root layout's title template.
 
-export const DEFAULT_TITLE = "Marketing for Construction Companies and Solar Installers in South Africa | VELD AND OAK";
+export const DEFAULT_TITLE = "Marketing for Construction Companies & Solar Installers in South Africa | VELD AND OAK";
 export const DEFAULT_DESCRIPTION =
-  "VELD AND OAK runs the website, Google listing, social media and adverts for South African construction companies and solar installers, so customers find them and call. Three packages from R4,950 a month. All done online, nationwide.";
+  "VELD AND OAK runs the website, Google listing, social media and adverts for construction companies and solar installers across South Africa, so customers find them and call. From R4,950 a month. All done online, nationwide.";
 
 type PageMetaInput = {
   title: string;
