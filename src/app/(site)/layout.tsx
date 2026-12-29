@@ -23,7 +23,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
     image: `${u}/og.jpg`,
     telephone: c.phone,
     email: c.email,
-    description: "Websites, Google Business Profiles, social media and adverts that bring South African trades and small businesses more calls and paying jobs, delivered online from Bloemhof, North West.",
+    description: "Websites, Google Business Profiles, social media and adverts that bring South African construction companies and solar installers more calls and paying jobs, delivered online from Bloemhof, North West.",
     slogan: SITE.tagline,
     foundingDate: "2026-12-01",
     priceRange: "R2,950 to R14,950 a month",

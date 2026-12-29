@@ -2,6 +2,7 @@
 // Prices in South African Rand. VELD AND OAK is not VAT-registered, so no VAT is added.
 // Nothing is free or discounted. The client pays all ad spend straight to the platform, any amount.
 // Sales copy stays plain and short: it talks about calls and paying jobs.
+// Audience (Petrus, 29 Dec 2026): construction companies and solar installers only, anywhere in South Africa.
 
 export type Package = {
   slug: string;
@@ -106,20 +107,20 @@ export const priceLabel = (p: Package) => `${p.price}${p.unit ? ` ${p.unit}` : "
 
 // What sits in the packages, part by part, for the Services page and the comparison table.
 export const PARTS: { name: string; text: string; in: [boolean, boolean, boolean] }[] = [
-  { name: "Website with hosting", text: "A fast website that shows your work and the areas you cover, with call, WhatsApp and quote buttons.", in: [true, true, true] },
-  { name: "Google Business Profile", text: "Set up properly and kept up to date, so you show up when people search for your work nearby.", in: [true, true, true] },
-  { name: "Facebook and Instagram posts", text: "12 posts a month from your job photos, so your pages look busy and trusted.", in: [true, true, true] },
+  { name: "Website with hosting", text: "A fast website that shows your builds or installations and the areas you cover, with call, WhatsApp and quote buttons.", in: [true, true, true] },
+  { name: "Google Business Profile", text: "Set up properly and kept up to date, so you show up when people search for builders or solar installers nearby.", in: [true, true, true] },
+  { name: "Facebook and Instagram posts", text: "12 posts a month from your site and installation photos, so your pages look busy and trusted.", in: [true, true, true] },
   { name: "Monthly report", text: "What came in, where it came from and what we change next month.", in: [true, true, true] },
-  { name: "Facebook and Instagram adverts", text: "Adverts shown to people in your areas who are looking for your kind of work.", in: [false, true, true] },
-  { name: "Video adverts", text: "2 a month on Get Leads and 4 a month on Get Booked, made from your job photos.", in: [false, true, true] },
+  { name: "Facebook and Instagram adverts", text: "Adverts shown to homeowners and businesses in your areas who are planning a build or a solar system.", in: [false, true, true] },
+  { name: "Video adverts", text: "2 a month on Get Leads and 4 a month on Get Booked, made from your site and installation photos.", in: [false, true, true] },
   { name: "Lead list and WhatsApp follow-ups", text: "Every enquiry in one list, followed up on WhatsApp so none slip through.", in: [false, true, true] },
-  { name: "Google and TikTok adverts", text: "Show up at the top of Google when people search, and on TikTok in your areas.", in: [false, false, true] },
-  { name: "Google review requests", text: "We ask every finished customer for a Google review, so new customers trust you faster.", in: [false, false, true] },
+  { name: "Google and TikTok adverts", text: "Show up at the top of Google when people search for a builder or solar installer, and on TikTok in your areas.", in: [false, false, true] },
+  { name: "Google review requests", text: "We ask every customer for a Google review after the job, so new customers trust you faster.", in: [false, false, true] },
   { name: "Weekly report", text: "A short update every week instead of every month.", in: [false, false, true] },
 ];
 
 export const VALUE_LINE =
-  "One roof, paving job or home solar system can be worth R45,000 to R110,000. One extra job a month can pay for Get Booked several times over.";
+  "One roof, extension or home solar system can be worth R45,000 to R110,000. One extra job a month can pay for Get Booked several times over.";
 
 export const PACKAGE_TERMS: [string, string][] = [
   ["Prices", "In South African Rand. VELD AND OAK is not VAT-registered, so no VAT is added. Our prices are fixed."],
@@ -131,14 +132,14 @@ export const PACKAGE_TERMS: [string, string][] = [
   ["Your photos", "You send us photos of your work on WhatsApp. You confirm you own them and have permission from anyone who appears in them."],
   ["How videos are made", "Video adverts are made from your photos with editing and AI tools. Where a platform asks for this to be labelled, we label it. We never show work you didn't do or invent reviews."],
   ["Video adverts on their own", "Spark and Signature adverts are once-off. A 50% deposit books the work, and the balance is paid before the final files are sent."],
-  ["Who we work with", "Every industry except healthcare: construction, solar, paving, roofing, plumbing, electrical, retail, food, property and more."],
+  ["Who we work with", "Construction companies and solar installers, anywhere in South Africa."],
 ];
 
 export const PACKAGE_FAQS: [string, string][] = [
   ["Is the ad spend included?", "No. Our monthly fee pays for our work. You decide how much to spend on adverts, any amount, and pay it straight to Meta, Google or TikTok with your own card."],
   ["Why is there a setup fee?", "It pays for building your website and setting up your Google profile, pages and ad accounts. You pay it once, at the start."],
   ["Why is the minimum 6 months?", "Your website is built up front, and Google and adverts take a few months to build up. After 6 months you can stop with written notice."],
-  ["Do you need to come to my site?", "No. Send us photos of your work on WhatsApp and we do everything online, anywhere in South Africa."],
+  ["Do you need to come to my site?", "No. Send us photos of your builds or installations on WhatsApp and we do everything online, anywhere in South Africa."],
   ["Can I order a video advert on its own?", "Yes. A Spark Ad is R2,950 and a Signature Ad is R6,950, once-off."],
-  ["Do you work with healthcare practices?", "No. VELD AND OAK works only with businesses outside healthcare."],
+  ["Who do you work with?", "Only construction companies and solar installers, from builders, roofers and paving teams to residential and commercial solar installers, anywhere in South Africa."],
 ];

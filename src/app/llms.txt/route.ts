@@ -8,7 +8,7 @@ export function GET() {
   const u = siteUrl();
   const body = `# ${SITE.name}
 
-> ${SITE.legalName} runs the website, Google Business Profile, Facebook and Instagram pages, adverts and lead follow-ups for South African builders, installers, trades and small businesses, so customers find them and call. It sells three monthly packages and one video advert add-on. Every service is delivered online. Based in ${SITE.city}, ${SITE.province}, and serving businesses anywhere in South Africa, in every industry except healthcare.
+> ${SITE.legalName} runs the website, Google Business Profile, Facebook and Instagram pages, adverts and lead follow-ups for South African construction companies and solar installers, so customers find them and call. It sells three monthly packages and one video advert add-on. Every service is delivered online. Based in ${SITE.city}, ${SITE.province}, and serving construction companies and solar installers anywhere in South Africa.
 
 - Registered company: ${SITE.legalName}, CIPC registration ${SITE.registration}, registered ${SITE.registeredOn}.
 - Address: ${SITE.fullAddress}.

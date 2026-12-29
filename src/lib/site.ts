@@ -19,7 +19,7 @@ export const SITE = {
   fullAddress: "6 Keerom Straat, Coverdale, Bloemhof, 2660, North West, South Africa",
   hours: "Monday to Friday 08:00 to 17:00. We work online with businesses anywhere in South Africa.",
   tagline: "Visual stories. Crafted to last.",
-  category: "Websites | Google Business Profile | Social Media | Adverts for trades and small businesses",
+  category: "Websites | Google Business Profile | Social Media | Adverts for construction companies and solar installers",
 };
 
 export const WA_MESSAGE =
@@ -88,13 +88,13 @@ export const DEFAULT_CONTENT: Record<string, string> = {
     "We set up your website, Google listing, social media and adverts, and keep them working every month, so customers find you and call you. You stay on site. We handle the rest.",
   "content.home.intro_heading": "You do the work. We bring the jobs.",
   "content.home.intro":
-    "Builders, installers and tradespeople are on site all day. There is no time to post, run adverts or chase every enquiry, and good jobs go to whoever answers first.\n\nWe build your website, get your Google listing working, post on your Facebook and Instagram, run your adverts and keep every lead in one list with WhatsApp follow-ups. You send us photos of your work on WhatsApp. We do the rest online, anywhere in South Africa.",
+    "Construction companies and solar installers are on site all day. There is no time to post, run adverts or chase every enquiry, and good jobs go to whoever answers first.\n\nWe build your website, get your Google listing working, post on your Facebook and Instagram, run your adverts and keep every lead in one list with WhatsApp follow-ups. You send us photos of your builds and installations on WhatsApp. We do the rest online, anywhere in South Africa.",
   "content.home.cta_heading": "READY FOR MORE PAYING JOBS?",
   "content.home.cta_text":
     "Tell us what you do and where you work. We will tell you which package fits and confirm it in writing.",
   "content.about.story":
-    "VELD AND OAK was built around a simple belief: a business that does good work should never be short of customers.\n\nInspired by the South African landscape and the enduring strength represented by the oak, we run the websites, Google listings, social media and adverts that bring businesses their calls and jobs, online, anywhere in the country.\n\nWe work with businesses in every industry except healthcare, from construction, solar, paving and roofing to retail, food, property and professional services.",
-  "content.about.vision": "To be the first call for South African trades and small businesses that want more paying work without the hassle.",
+    "VELD AND OAK was built around a simple belief: a business that does good work should never be short of customers.\n\nInspired by the South African landscape and the enduring strength represented by the oak, we run the websites, Google listings, social media and adverts that bring businesses their calls and jobs, online, anywhere in the country.\n\nWe work only with construction companies and solar installers, anywhere in South Africa.",
+  "content.about.vision": "To be the first call for South African construction companies and solar installers that want more paying work without the hassle.",
   "content.about.mission":
     "To bring our clients real enquiries through honest, well-run websites, listings and adverts, so busy owners can stay on the job.",
   "content.about.values":
@@ -106,14 +106,14 @@ export const DEFAULT_CONTENT: Record<string, string> = {
 };
 
 export const AUDIENCES: { title: string; text: string }[] = [
-  { title: "Small and medium-sized businesses", text: "A website, Google listing and adverts that make a growing business easy to find and easy to call." },
-  { title: "Construction and building companies", text: "Builders, paving, roofing and renovation teams who want steady jobs between projects." },
-  { title: "Solar and electrical installers", text: "Installers who want enquiries from homeowners and businesses in their areas." },
-  { title: "Professional firms", text: "Law, accounting, engineering and other firms that want to be found by the right clients." },
-  { title: "Retail and product businesses", text: "Shops that want more people through the door and more orders on WhatsApp." },
-  { title: "Restaurants and hospitality", text: "Places that want more bookings and more people coming in." },
-  { title: "Property and real estate", text: "Agents who want more buyers, sellers and tenants calling them." },
-  { title: "Plumbers, electricians and other trades", text: "One-person and small teams who need the phone to ring while they are on a job." },
+  { title: "Building contractors", text: "New builds, extensions and renovations, for homeowners, developers and businesses." },
+  { title: "Roofing companies", text: "New roofs, re-roofing, waterproofing and repairs." },
+  { title: "Paving and civil teams", text: "Driveways, paving, retaining walls and small civil works." },
+  { title: "Renovation and finishing teams", text: "Kitchens, bathrooms, tiling, plastering and painting." },
+  { title: "Home solar installers", text: "Panels, inverters and batteries for homeowners who want backup power." },
+  { title: "Commercial solar installers", text: "Systems for shops, offices, schools and farms." },
+  { title: "Backup power specialists", text: "Inverter and battery installs, upgrades and maintenance." },
+  { title: "Electrical contractors with solar", text: "Electricians who also install and maintain solar systems." },
 ];
 
 export const PROCESS_STEPS = [

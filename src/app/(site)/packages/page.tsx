@@ -12,11 +12,11 @@ import { waLink } from "@/lib/site";
 import { jsonLd } from "@/lib/util";
 
 const DESCRIPTION =
-  "Three monthly packages that bring South African builders, installers and trades more calls and paying jobs: Get Found from R4,950, Get Leads from R8,950 and Get Booked from R14,950 a month. You pay your own ad spend. No VAT added.";
+  "Three monthly packages that bring South African construction companies and solar installers more calls and paying jobs: Get Found from R4,950, Get Leads from R8,950 and Get Booked from R14,950 a month. You pay your own ad spend. No VAT added.";
 
 export const metadata: Metadata = pageMeta({ title: "Packages & Pricing", description: DESCRIPTION, path: "/packages" });
 
-const WA_PKG = "Hello VELD AND OAK. I would like more calls and jobs for my business. My business is:";
+const WA_PKG = "Hello VELD AND OAK. I run a construction or solar business and would like more calls and jobs. My business is:";
 
 export default function Packages() {
   return (
@@ -63,7 +63,7 @@ export default function Packages() {
           <Reveal>
             <p className="eyebrow mb-4">Add-on: video adverts</p>
             <h2 className="text-4xl md:text-5xl max-w-3xl">Need an extra video advert?</h2>
-            <p className="mt-4 max-w-2xl text-charcoal/75">Add one to any package, or order one on its own. Made from photos of your work, ready for Facebook, Instagram, TikTok and WhatsApp.</p>
+            <p className="mt-4 max-w-2xl text-charcoal/75">Add one to any package, or order one on its own. Made from your site or installation photos, ready for Facebook, Instagram, TikTok and WhatsApp.</p>
           </Reveal>
           <div className="mt-10 grid sm:grid-cols-2 gap-5 max-w-4xl">{VIDEO_ADDONS.map((p) => <PackageCard key={p.slug} p={p} />)}</div>
         </div>
@@ -85,7 +85,7 @@ export default function Packages() {
 
       <FaqList faqs={PACKAGE_FAQS} />
 
-      <CtaBand heading="READY FOR MORE PAYING JOBS?" text="Tell us what you do and where you work. We will tell you which package fits and confirm it in writing." waMessage={WA_PKG} quoteHref="/quote?studio=get-leads" />
+      <CtaBand heading="READY FOR MORE PAYING JOBS?" text="Tell us what you build or install, and where you work. We will tell you which package fits and confirm it in writing." waMessage={WA_PKG} quoteHref="/quote?studio=get-leads" />
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(packageServiceSchema({ name: "Website, Google, social media and adverts packages", description: DESCRIPTION, path: "/packages", packages: ALL_PACKAGES })) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqSchema(PACKAGE_FAQS)) }} />

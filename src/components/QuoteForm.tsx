@@ -111,7 +111,7 @@ export function QuoteForm({ packages, initialSlug, initialNote, initialTopic, in
             <Field label="Email *" error={errors.email}><input type="email" className="input" autoComplete="email" value={f.email} onChange={(e) => set("email", e.target.value)} /></Field>
             <Field label="Phone / WhatsApp *" error={errors.phone}><input type="tel" className="input" autoComplete="tel" value={f.phone} onChange={(e) => set("phone", e.target.value)} /></Field>
             <div className="sm:col-span-2"><Field label="Tell us about your business *" error={errors.project_description}><textarea rows={5} className="input" value={f.project_description} onChange={(e) => set("project_description", e.target.value)} /></Field></div>
-            <Field label="What jobs do you want more of?"><input className="input" placeholder="Roofs, paving, solar installs, renovations…" value={f.intended_use} onChange={(e) => set("intended_use", e.target.value)} /></Field>
+            <Field label="What jobs do you want more of?"><input className="input" placeholder="New builds, roofing, paving, home solar, commercial solar…" value={f.intended_use} onChange={(e) => set("intended_use", e.target.value)} /></Field>
             <Field label="Estimated budget"><select className="input" value={f.estimated_budget} onChange={(e) => set("estimated_budget", e.target.value)}><option value="">Select…</option>{BUDGETS.map((b) => <option key={b}>{b}</option>)}</select></Field>
             <Field label="Preferred start date" hint="A preference only."><input type="date" className="input" min={new Date().toISOString().slice(0, 10)} value={f.preferred_date} onChange={(e) => set("preferred_date", e.target.value)} /></Field>
           </div>

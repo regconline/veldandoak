@@ -9,7 +9,7 @@ export function PackagesSection({ id = "packages", showLink = false }: { id?: st
       <div className="container-x">
         <Reveal>
           <p className="eyebrow mb-4">Three packages</p>
-          <h2 className="text-4xl md:text-5xl max-w-3xl">Pick the size that fits your business.</h2>
+          <h2 className="text-4xl md:text-5xl max-w-3xl">Pick the size that fits your construction or solar business.</h2>
           <p className="mt-4 max-w-2xl text-charcoal/75">Each package builds on the one before it. You pay your own ad spend straight to Meta, Google or TikTok, any amount you choose. Minimum term: {MIN_TERM}.</p>
         </Reveal>
         <div className="mt-10 grid md:grid-cols-3 gap-5">{JOB_PACKAGES.map((p) => <PackageCard key={p.slug} p={p} />)}</div>

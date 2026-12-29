@@ -7,12 +7,12 @@ import { CtaBand } from "@/components/CtaBand";
 import { PackagesSection } from "@/components/PackagesSection";
 import { JOB_PACKAGES, PARTS } from "@/lib/packages";
 
-export const metadata: Metadata = pageMeta({ title: "Services", description: "Website, Google Business Profile, Facebook and Instagram posts, adverts, lead follow-ups and reviews, run for you every month by VELD AND OAK. Built for builders, installers and trades across South Africa.", path: "/services" });
+export const metadata: Metadata = pageMeta({ title: "Services", description: "Website, Google Business Profile, Facebook and Instagram posts, adverts, lead follow-ups and reviews, run for you every month by VELD AND OAK. Built for construction companies and solar installers across South Africa.", path: "/services" });
 
 export default function Services() {
   return (
     <>
-      <PageHero eyebrow="Services" title="Everything that brings in the calls, in one place." text="Most trades are on site all day, with no time for websites, posts and adverts. We run all of it for you every month, so customers find you and contact you." />
+      <PageHero eyebrow="Services" title="Everything that brings in the calls, in one place." text="Builders and solar installers are on site all day, with no time for websites, posts and adverts. We run all of it for you every month, so customers find you and contact you." />
       <section className="py-20">
         <div className="container-x space-y-px bg-charcoal/15 border border-charcoal/15">
           {PARTS.map((s, i) => (

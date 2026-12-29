@@ -8,7 +8,7 @@ import { content, getSettings } from "@/lib/data";
 import { AUDIENCES, SITE } from "@/lib/site";
 import { paragraphs } from "@/lib/util";
 
-export const metadata: Metadata = pageMeta({ title: "About Us", description: "VELD AND OAK (Pty) Ltd runs websites, Google listings, social media and adverts that bring South African trades and small businesses more calls and paying jobs. Based in Bloemhof, North West, working nationwide.", path: "/about" });
+export const metadata: Metadata = pageMeta({ title: "About Us", description: "VELD AND OAK (Pty) Ltd runs websites, Google listings, social media and adverts that bring South African construction companies and solar installers more calls and paying jobs. Based in Bloemhof, North West, working nationwide.", path: "/about" });
 export const revalidate = 60;
 
 const SYMBOLS = [

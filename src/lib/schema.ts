@@ -11,7 +11,7 @@ export function faqSchema(faqs: [string, string][]) {
   };
 }
 
-export function packageServiceSchema({ name, description, path, packages, audience, serviceType = "Digital marketing for trades and small businesses" }: { name: string; description: string; path: string; packages: Package[]; audience?: string; serviceType?: string }) {
+export function packageServiceSchema({ name, description, path, packages, audience, serviceType = "Marketing for construction companies and solar installers" }: { name: string; description: string; path: string; packages: Package[]; audience?: string; serviceType?: string }) {
   const u = siteUrl();
   return {
     "@context": "https://schema.org",
