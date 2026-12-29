@@ -36,7 +36,7 @@ export default function SocialMedia() {
           <a href="#management" className="btn btn-primary">Social media management</a>
           <a href="#ads" className="btn btn-ghost">Social ads management</a>
         </div>
-        <p className="mt-6 text-sm text-ivory/65">Prices in South African Rand, per month. No VAT added. Ad budget paid by you, straight to Meta or TikTok.</p>
+        <p className="mt-6 text-sm text-ivory/65">Prices in South African Rand, per month. No VAT added. Ad budget is your choice, paid by you straight to Meta or TikTok.</p>
       </PageHero>
 
       <section id="management" className="py-20 scroll-mt-24">
@@ -55,7 +55,7 @@ export default function SocialMedia() {
           <Reveal>
             <p className="eyebrow mb-4">Social ads management</p>
             <h2 className="text-4xl md:text-5xl max-w-3xl">Paid campaigns on Meta and TikTok that bring in leads.</h2>
-            <p className="mt-4 max-w-2xl text-charcoal/75">A monthly fee for planning, setting up and managing your campaigns. Your ad budget is extra, and you pay it straight to Meta or TikTok with your own card, up to the spend limit of your package.</p>
+            <p className="mt-4 max-w-2xl text-charcoal/75">A monthly fee for planning, setting up and managing your campaigns. Your ad budget is extra and entirely your choice, any amount you want to spend. You pay it straight to Meta or TikTok with your own card.</p>
           </Reveal>
           <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">{SOCIAL_ADS.map((p) => <Card key={p.slug} p={p} />)}</div>
         </div>
