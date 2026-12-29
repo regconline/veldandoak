@@ -8,7 +8,7 @@ import { content, getSettings } from "@/lib/data";
 import { AUDIENCES, SITE } from "@/lib/site";
 import { paragraphs } from "@/lib/util";
 
-export const metadata: Metadata = pageMeta({ title: "About Us", description: "VELD AND OAK (Pty) Ltd is a South African AI video advert, content creation and social media company based in Bloemhof, North West, working with businesses nationwide.", path: "/about" });
+export const metadata: Metadata = pageMeta({ title: "About Us", description: "VELD AND OAK (Pty) Ltd runs websites, Google listings, social media and adverts that bring South African trades and small businesses more calls and paying jobs. Based in Bloemhof, North West, working nationwide.", path: "/about" });
 export const revalidate = 60;
 
 const SYMBOLS = [
@@ -23,10 +23,10 @@ export default async function About() {
   const s = await getSettings();
   return (
     <>
-      <PageHero eyebrow="About us" title="Rooted in the veld. Built to last." text="AI video adverts, content and social media management, delivered online." />
+      <PageHero eyebrow="About us" title="Rooted in the veld. Built to last." text="Websites, Google listings, social media and adverts that bring in paying work, done online." />
       <section className="py-24">
         <div className="container-x grid md:grid-cols-12 gap-12">
-          <Reveal className="md:col-span-5"><p className="eyebrow mb-4">Our story</p><h2 className="text-4xl md:text-5xl">A simple belief about good content.</h2></Reveal>
+          <Reveal className="md:col-span-5"><p className="eyebrow mb-4">Our story</p><h2 className="text-4xl md:text-5xl">Good work deserves a full order book.</h2></Reveal>
           <Reveal className="md:col-span-7" delay={0.1}>{paragraphs(content(s, "content.about.story")).map((p, i) => <p key={i} className="text-lg leading-relaxed text-charcoal/80 mb-5">{p}</p>)}</Reveal>
         </div>
       </section>
@@ -68,7 +68,7 @@ export default async function About() {
 
       <section className="py-24">
         <div className="container-x">
-          <Reveal><p className="eyebrow mb-4">Who we work with</p><h2 className="text-4xl md:text-5xl mb-12">Built for businesses that want to be seen properly.</h2></Reveal>
+          <Reveal><p className="eyebrow mb-4">Who we work with</p><h2 className="text-4xl md:text-5xl mb-12">Built for businesses that are busy doing the work.</h2></Reveal>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {AUDIENCES.map((a, i) => <Reveal key={a.title} delay={i * 0.04}><div className="border-t border-charcoal/25 pt-4 h-full"><h3 className="text-2xl">{a.title}</h3><p className="mt-2 text-sm text-charcoal/70 leading-relaxed">{a.text}</p></div></Reveal>)}
           </div>

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { waLink } from "@/lib/site";
 import { Reveal } from "./Reveal";
-export function CtaBand({ heading = "LET'S MAKE SOMETHING WORTH WATCHING.", text = "Whether you need one advert, a month of content or someone to run your pages and ads, tell us what you need and we will quote it in writing.", waMessage, quoteHref = "/quote" }: { heading?: string; text?: string; waMessage?: string; quoteHref?: string }) {
+export function CtaBand({ heading = "READY FOR MORE PAYING JOBS?", text = "Tell us what you do and where you work. We will tell you which package fits and confirm it in writing.", waMessage, quoteHref = "/quote" }: { heading?: string; text?: string; waMessage?: string; quoteHref?: string }) {
   return (
     <section className="relative bg-olive-dark text-ivory on-dark py-24 overflow-hidden grain">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_120%,rgba(232,96,26,.35),transparent_60%)]" />

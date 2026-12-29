@@ -3,13 +3,13 @@ import Image from "next/image";
 import { Hero } from "@/components/Hero";
 import { Reveal } from "@/components/Reveal";
 import { CtaBand } from "@/components/CtaBand";
-import { AiStudioTeaser } from "@/components/AiStudioTeaser";
-import { SocialTeaser } from "@/components/SocialTeaser";
+import { PackagesSection } from "@/components/PackagesSection";
 import type { Metadata } from "next";
 import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, pageMeta } from "@/lib/seo";
 import { SampleFrame } from "@/components/SampleFrame";
 import { content, getPortfolio, getSettings, getTestimonials } from "@/lib/data";
-import { ONLINE_SERVICES, PROCESS_STEPS, SHOW_PORTFOLIO } from "@/lib/site";
+import { PROCESS_STEPS, SHOW_PORTFOLIO } from "@/lib/site";
+import { PARTS } from "@/lib/packages";
 import { SAMPLE_PORTFOLIO } from "@/lib/samples";
 import { publicStorageUrl } from "@/lib/supabase/server";
 import { paragraphs } from "@/lib/util";
@@ -24,8 +24,6 @@ export default async function Home() {
   return (
     <>
       <Hero headline={content(settings, "content.home.hero_headline")} text={content(settings, "content.home.hero_text")} videoUrl={hero.video_url || undefined} />
-
-      <AiStudioTeaser />
 
       <section className="py-24 md:py-32">
         <div className="container-x grid md:grid-cols-12 gap-12">
@@ -42,20 +40,19 @@ export default async function Home() {
 
       <section className="bg-sand py-24">
         <div className="container-x">
-          <Reveal><p className="eyebrow mb-4">What we do</p><h2 className="text-4xl md:text-5xl mb-14">Four services. All done online.</h2></Reveal>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-px bg-charcoal/15 border border-charcoal/15">
-            {ONLINE_SERVICES.map((s, i) => (
-              <Reveal key={s.name} delay={i * 0.08} className="bg-ivory p-8 md:p-10 flex flex-col">
-                <span className="font-display text-5xl text-orange-deep">0{i + 1}</span>
-                <h3 className="text-3xl mt-6">{s.name}</h3>
-                <p className="mt-4 text-charcoal/75 leading-relaxed flex-1">{s.text}</p>
-                <p className="mt-4 text-sm font-semibold text-olive-deep">{s.from}</p>
-                <Link href={s.href} className="mt-8 text-xs font-semibold tracking-[0.18em] uppercase text-orange-deep hover:underline">{s.cta} →</Link>
+          <Reveal><p className="eyebrow mb-4">What we run for you</p><h2 className="text-4xl md:text-5xl mb-14 max-w-3xl">Everything that gets your phone ringing.</h2></Reveal>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-charcoal/15 border border-charcoal/15">
+            {PARTS.slice(0, 8).map((s, i) => (
+              <Reveal key={s.name} delay={(i % 4) * 0.06} className="bg-ivory p-7 flex flex-col">
+                <h3 className="text-2xl">{s.name}</h3>
+                <p className="mt-3 text-sm text-charcoal/75 leading-relaxed">{s.text}</p>
               </Reveal>
             ))}
           </div>
         </div>
       </section>
+
+      <PackagesSection showLink />
 
       {SHOW_PORTFOLIO && <section className="py-24 md:py-32">
         <div className="container-x">
@@ -103,8 +100,6 @@ export default async function Home() {
           <Link href="/process" className="btn btn-ghost mt-14">See how we work</Link>
         </div>
       </section>
-
-      <SocialTeaser />
 
       {testimonials.length > 0 && (
         <section className="bg-sand py-24">

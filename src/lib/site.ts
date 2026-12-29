@@ -19,11 +19,11 @@ export const SITE = {
   fullAddress: "6 Keerom Straat, Coverdale, Bloemhof, 2660, North West, South Africa",
   hours: "Monday to Friday 08:00 to 17:00. We work online with businesses anywhere in South Africa.",
   tagline: "Visual stories. Crafted to last.",
-  category: "AI Video Adverts | Social Media Management | Social Ads Management",
+  category: "Websites | Google Business Profile | Social Media | Adverts for trades and small businesses",
 };
 
 export const WA_MESSAGE =
-  "Hello VELD AND OAK. I would like to enquire about your AI video adverts and social media services.";
+  "Hello VELD AND OAK. I would like more calls and paying jobs for my business.";
 
 export function waLink(message: string = WA_MESSAGE) {
   return `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(message)}`;
@@ -46,8 +46,6 @@ const ALL_NAV: { href: string; label: string; short?: string }[] = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About Us", short: "About" },
   { href: "/services", label: "Services" },
-  { href: "/ai-video-ads", label: "AI Video Ads", short: "AI Ads" },
-  { href: "/social-media", label: "Social Media & Ads", short: "Social & Ads" },
   { href: "/portfolio", label: "Portfolio" },
   { href: "/packages", label: "Packages & Pricing", short: "Pricing" },
   { href: "/process", label: "Our Process", short: "Process" },
@@ -68,22 +66,12 @@ export const SERVICE_CHOICES = [
 ] as const;
 export type ServiceChoice = (typeof SERVICE_CHOICES)[number];
 
-// The four services Veld and Oak sells. All are delivered online, with no visit to the client.
-export const ONLINE_SERVICES: { name: string; text: string; from: string; href: string; cta: string }[] = [
-  { name: "AI Video Adverts", text: "Finished video adverts and reels made from your own photos, for Facebook, Instagram, TikTok and WhatsApp.", from: "From R2,950 once-off", href: "/ai-video-ads#adverts", cta: "See advert prices" },
-  { name: "AI Content Studio", text: "A steady supply of ready-to-post videos every month, planned with you and made from your photos.", from: "From R8,950 a month", href: "/ai-video-ads#retainers", cta: "See monthly plans" },
-  { name: "Social Media Management", text: "We plan, design, post and reply on your pages, on 2 to 4 platforms.", from: "From R3,500 a month", href: "/social-media#management", cta: "See management prices" },
-  { name: "Social Ads Management", text: "We set up and run your Meta and TikTok adverts. Your ad budget goes straight to the platform.", from: "From R2,500 a month", href: "/social-media#ads", cta: "See ads prices" },
-];
-
 // What the quote form offers. Every service is delivered online; the value is the
 // matching database service, and the label is saved as the package name.
 export const ONLINE_TOPICS: { label: string; service: ServiceChoice }[] = [
-  { label: "AI video adverts", service: "Content Creation" },
-  { label: "AI content studio (monthly)", service: "Content Creation" },
-  { label: "Social media management", service: "Content Creation" },
-  { label: "Social ads management", service: "Content Creation" },
-  { label: "Something else", service: "Other" },
+  { label: "A monthly package", service: "Content Creation" },
+  { label: "A video advert", service: "Content Creation" },
+  { label: "Not sure yet", service: "Other" },
 ];
 
 export function serviceForPackage(slug: string, category: string): ServiceChoice {
@@ -95,52 +83,52 @@ export function serviceForPackage(slug: string, category: string): ServiceChoice
 }
 
 export const DEFAULT_CONTENT: Record<string, string> = {
-  "content.home.hero_headline": "VISUAL STORIES. CRAFTED TO LAST.",
+  "content.home.hero_headline": "MORE CALLS. MORE PAYING JOBS.",
   "content.home.hero_text":
-    "AI video adverts, monthly content and social media management for South African businesses, made from the photos you already have. Everything is done online.",
-  "content.home.intro_heading": "Professional content. No shoot day needed.",
+    "We set up your website, Google listing, social media and adverts, and keep them working every month, so customers find you and call you. You stay on site. We handle the rest.",
+  "content.home.intro_heading": "You do the work. We bring the jobs.",
   "content.home.intro":
-    "VELD AND OAK makes video adverts, reels and social media content for businesses across South Africa. You send us your photos, logo and details, and we turn them into content that is ready to post.\n\nWe also run your social media pages and your Meta and TikTok adverts every month, so your business keeps showing up without taking up your time. All of it is done online, so it does not matter where you are.",
-  "content.home.cta_heading": "LET'S MAKE SOMETHING WORTH WATCHING.",
+    "Builders, installers and tradespeople are on site all day. There is no time to post, run adverts or chase every enquiry, and good jobs go to whoever answers first.\n\nWe build your website, get your Google listing working, post on your Facebook and Instagram, run your adverts and keep every lead in one list with WhatsApp follow-ups. You send us photos of your work on WhatsApp. We do the rest online, anywhere in South Africa.",
+  "content.home.cta_heading": "READY FOR MORE PAYING JOBS?",
   "content.home.cta_text":
-    "Whether you need one advert, a month of content or someone to run your pages and ads, tell us what you need and we will quote it in writing.",
+    "Tell us what you do and where you work. We will tell you which package fits and confirm it in writing.",
   "content.about.story":
-    "VELD AND OAK was built around a simple belief: good content should be professional, consistent and within reach of every business that wants to grow.\n\nInspired by the South African landscape and the enduring strength represented by the oak, we bring AI video adverts, monthly content and social media management together under one creative identity, delivered online to businesses anywhere in the country.\n\nWe work with businesses in every industry except healthcare, from construction and solar to retail, food, beauty, property and professional services.",
-  "content.about.vision": "To be the first call for South African businesses that want professional, consistent content and social media without the hassle.",
+    "VELD AND OAK was built around a simple belief: a business that does good work should never be short of customers.\n\nInspired by the South African landscape and the enduring strength represented by the oak, we run the websites, Google listings, social media and adverts that bring businesses their calls and jobs, online, anywhere in the country.\n\nWe work with businesses in every industry except healthcare, from construction, solar, paving and roofing to retail, food, property and professional services.",
+  "content.about.vision": "To be the first call for South African trades and small businesses that want more paying work without the hassle.",
   "content.about.mission":
-    "To deliver honest, well-crafted adverts and content on time, on brief and at fair prices, and to make social media easy for busy business owners.",
+    "To bring our clients real enquiries through honest, well-run websites, listings and adverts, so busy owners can stay on the job.",
   "content.about.values":
-    "Craft over shortcuts.\nReliability over big promises.\nClear pricing.\nHonesty about what is made with AI.",
+    "Craft over shortcuts.\nReliability over big promises.\nClear, fixed pricing.\nNo fake reviews or made-up results.",
   "content.about.founder":
-    "Petrus Tlhomedi founded VELD AND OAK to give businesses a dependable, professional partner for video adverts, content and social media, delivered online.",
+    "Petrus Tlhomedi founded VELD AND OAK to give hard-working businesses a dependable partner that brings in the calls, so they can focus on the work.",
   "content.legal.privacy": "",
   "content.legal.terms": "",
 };
 
 export const AUDIENCES: { title: string; text: string }[] = [
-  { title: "Small and medium-sized businesses", text: "Regular, professional content that makes a growing business look as capable as it is." },
-  { title: "Construction and building companies", text: "Adverts and posts made from your site photos, so your best projects keep winning work." },
-  { title: "Solar and electrical installers", text: "Clear adverts that show your installations and bring in enquiries from homeowners and businesses." },
-  { title: "Professional firms", text: "Steady, professional social media for law, accounting, engineering and other professional firms." },
-  { title: "Retail and product businesses", text: "Product adverts and reels that support online and in-store sales." },
-  { title: "Restaurants and hospitality", text: "Menu, special and venue adverts that bring people through the door." },
-  { title: "Property and real estate", text: "Listing videos and social posts made from your property photos." },
-  { title: "Personal brands and entrepreneurs", text: "Short-form video and steady posting that put your work in front of the right people." },
+  { title: "Small and medium-sized businesses", text: "A website, Google listing and adverts that make a growing business easy to find and easy to call." },
+  { title: "Construction and building companies", text: "Builders, paving, roofing and renovation teams who want steady jobs between projects." },
+  { title: "Solar and electrical installers", text: "Installers who want enquiries from homeowners and businesses in their areas." },
+  { title: "Professional firms", text: "Law, accounting, engineering and other firms that want to be found by the right clients." },
+  { title: "Retail and product businesses", text: "Shops that want more people through the door and more orders on WhatsApp." },
+  { title: "Restaurants and hospitality", text: "Places that want more bookings and more people coming in." },
+  { title: "Property and real estate", text: "Agents who want more buyers, sellers and tenants calling them." },
+  { title: "Plumbers, electricians and other trades", text: "One-person and small teams who need the phone to ring while they are on a job." },
 ];
 
 export const PROCESS_STEPS = [
-  { n: "01", title: "DISCOVER", text: "We learn about your business, your goals, your audience and the look you like.", detail: "A short call or WhatsApp chat to understand what you do, who you want to reach and where the content will be used." },
-  { n: "02", title: "PLAN", text: "We agree the brief, the package and, for monthly work, the content calendar.", detail: "You send your photos, logo, colours and any videos you already have. For monthly packages we plan the month's posts and send the calendar for your approval." },
-  { n: "03", title: "BOOK", text: "We issue a quotation and agreement and start once they are signed.", detail: "You receive a written quotation. Once-off work starts after a 50% deposit, and monthly packages are paid in advance. The agreement sets out deliverables, revisions and usage rights." },
-  { n: "04", title: "CREATE", text: "We make your adverts and content from the material you send us.", detail: "We edit, animate and write the content online. Nobody needs to visit your business, and there is no shoot day." },
-  { n: "05", title: "REFINE", text: "You review a preview and we make the agreed changes.", detail: "Revision rounds are included where your package specifies them." },
-  { n: "06", title: "DELIVER", text: "You receive finished files by download link, or we post them for you.", detail: "Files come in the formats agreed for each platform. If your package includes management, we schedule and post the content on your pages." },
+  { n: "01", title: "DISCOVER", text: "We learn what you do, the jobs you want more of and the areas you cover.", detail: "A short call or WhatsApp chat about your work, your areas and the kind of customers you want." },
+  { n: "02", title: "PLAN", text: "We agree the package and you send us your photos and logo.", detail: "You send photos of your work, your logo and your contact details. We plan your website, your Google profile and the first month of posts and adverts." },
+  { n: "03", title: "BOOK", text: "We send a written quotation and agreement, and start once they are signed.", detail: "Packages start once the agreement is signed and the setup fee and first month are paid. Video adverts on their own start after a 50% deposit. The agreement sets out what is included." },
+  { n: "04", title: "BUILD", text: "We build your website, set up your Google profile and get your pages and adverts ready.", detail: "Everything is done online. Nobody needs to visit your business or your site." },
+  { n: "05", title: "GO LIVE", text: "You check everything, then we switch it on.", detail: "You approve the website, posts and adverts before they go live." },
+  { n: "06", title: "KEEP IT WORKING", text: "Every month we post, run your adverts, follow up leads and report back.", detail: "Your report shows what came in and what we change next. You answer the calls." },
 ];
 
 export const DEFAULT_PRIVACY = `Draft for legal review before publication.
 
 1. Who we are
-VELD AND OAK (Pty) Ltd (registration number ${SITE.registration}) is a South African content creation and social media company based at ${SITE.fullAddress}. We are the responsible party for personal information collected through this website.
+VELD AND OAK (Pty) Ltd (registration number ${SITE.registration}) is a South African digital marketing company based at ${SITE.fullAddress}. We are the responsible party for personal information collected through this website.
 
 2. Information we collect
 When you submit a quotation request, booking request or contact form we collect your name, organisation, email address, phone number, project details, preferred dates, and any reference files you choose to upload. We also record your consent and a one-way hashed form of your IP address to prevent abuse. If you accept analytics cookies, we collect anonymised usage statistics.
@@ -172,13 +160,13 @@ export const DEFAULT_TERMS = `Draft for legal review before publication.
 All requests are reviewed before a formal quotation is issued. Work starts only once we confirm it in writing and the first payment is received.
 
 2. Prices and payment
-Prices are in South African Rand. VELD AND OAK is not VAT-registered, so no VAT is added. Once-off projects require a 50% deposit before work starts, and the balance is payable before final files are delivered. Monthly packages are billed in advance and have a three-month minimum commitment. Advertising budgets are paid by the client directly to the platform.
+Prices are in South African Rand. VELD AND OAK is not VAT-registered, so no VAT is added. Monthly packages have a once-off setup fee, are billed in advance and have a six-month minimum commitment. Once-off video adverts require a 50% deposit before work starts, and the balance is payable before final files are delivered. Advertising budgets are chosen by the client and paid by the client directly to the platform.
 
 3. Revisions
 Revision rounds are included where specified. Additional revisions are billed separately.
 
 4. How we work
-All our services are delivered online. We make content from the photographs, video, logos and information that clients send us, and we do not visit client premises.
+All our services are delivered online. We work from the photographs, logos and information that clients send us, and we do not visit client premises.
 
 5. Usage rights and copyright
 Usage rights are set out in your client agreement. Wider or exclusive usage rights may require additional pricing. Unless agreed otherwise in writing, VELD AND OAK retains copyright in the work it creates.

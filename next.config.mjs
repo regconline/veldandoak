@@ -25,11 +25,13 @@ const nextConfig = {
     remotePatterns: supabaseHost ? [{ protocol: "https", hostname: supabaseHost, pathname: "/storage/v1/object/public/**" }] : [],
   },
   async redirects() {
-    // Shoot-based services were withdrawn on 27 Dec 2026; every service is now delivered online.
+    // Shoot-based services were withdrawn on 27 Dec 2026. On 29 Dec 2026 the separate AI video,
+    // social media and ads packages were replaced by three packages on /packages.
     return [
-      { source: "/services/photography", destination: "/services", permanent: false },
-      { source: "/services/video-production", destination: "/services", permanent: false },
-      { source: "/services/specialist-services", destination: "/services", permanent: false },
+      { source: "/services/:slug", destination: "/services", permanent: false },
+      { source: "/ai-video-ads", destination: "/packages#video-adverts", permanent: false },
+      { source: "/ai-video-ads/:path*", destination: "/packages", permanent: false },
+      { source: "/social-media", destination: "/packages", permanent: false },
     ];
   },
   async headers() {

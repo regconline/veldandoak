@@ -1,5 +1,5 @@
 import { SITE, siteUrl } from "@/lib/site";
-import type { StudioPackage } from "@/lib/aiStudio";
+import type { Package } from "@/lib/packages";
 
 const priceNumber = (p: string) => Number(p.replace(/[^0-9.]/g, ""));
 
@@ -11,7 +11,7 @@ export function faqSchema(faqs: [string, string][]) {
   };
 }
 
-export function studioServiceSchema({ name, description, path, packages, audience, serviceType = "AI video production" }: { name: string; description: string; path: string; packages: StudioPackage[]; audience?: string; serviceType?: string }) {
+export function packageServiceSchema({ name, description, path, packages, audience, serviceType = "Digital marketing for trades and small businesses" }: { name: string; description: string; path: string; packages: Package[]; audience?: string; serviceType?: string }) {
   const u = siteUrl();
   return {
     "@context": "https://schema.org",

@@ -2,33 +2,30 @@
 import { useMemo, useState } from "react";
 import { createBrowserSupabase } from "@/lib/supabase/client";
 import { ONLINE_TOPICS, serviceForPackage } from "@/lib/site";
-import { AI_ADVERTS, REEL_PACKS, STUDIO_RETAINERS, type StudioPackage } from "@/lib/aiStudio";
-import { SOCIAL_ADS, SOCIAL_MANAGEMENT } from "@/lib/socialPackages";
+import { JOB_PACKAGES, VIDEO_ADDONS, priceLabel, type Package } from "@/lib/packages";
 import type { Pkg } from "@/lib/types";
 import { Field, Success } from "./Field";
 import { safeFileName } from "@/lib/util";
 
 const STEPS = ["Service", "Package", "Your details", "Extra info", "Confirm"];
 const BUDGETS = ["Under R5,000", "R5,000 to R10,000", "R10,000 to R25,000", "R25,000 to R50,000", "Over R50,000", "Not sure yet"];
-const TOPIC_PACKAGES: Record<string, StudioPackage[]> = {
-  "AI video adverts": [...AI_ADVERTS, ...REEL_PACKS],
-  "AI content studio (monthly)": STUDIO_RETAINERS,
-  "Social media management": SOCIAL_MANAGEMENT,
-  "Social ads management": SOCIAL_ADS,
+const TOPIC_PACKAGES: Record<string, Package[]> = {
+  "A monthly package": JOB_PACKAGES,
+  "A video advert": VIDEO_ADDONS,
 };
-const label = (p: StudioPackage) => `${p.name} (${p.price}${p.unit ? " " + p.unit : ""})`;
+const label = (p: Package) => `${p.name} (${priceLabel(p)})`;
 const ALLOWED = ["image/jpeg", "image/png", "image/webp", "application/pdf", "video/mp4", "text/plain"];
 
-export function QuoteForm({ packages, initialSlug, initialNote }: { packages: Pkg[]; initialSlug?: string; initialNote?: string }) {
+export function QuoteForm({ packages, initialSlug, initialNote, initialTopic, initialPkgName }: { packages: Pkg[]; initialSlug?: string; initialNote?: string; initialTopic?: string; initialPkgName?: string }) {
   const initPkg = packages.find((p) => p.slug === initialSlug);
   const [step, setStep] = useState(initPkg || initialNote ? 2 : 0);
   const [f, setF] = useState({
     service: initPkg ? serviceForPackage(initPkg.slug, initPkg.category) : initialNote ? "Content Creation" : "", package_id: initPkg?.id || "", full_name: "", organisation: "", email: "", phone: "",
     project_description: initialNote || "", intended_use: "", preferred_location: "", estimated_budget: "", preferred_date: "", additional_requirements: "", creative_direction: "",
-    has_references: false, ongoing_monthly: false, once_off: true, consent: false, website: "",
+    has_references: false, ongoing_monthly: initialTopic === "A monthly package", once_off: initialTopic !== "A monthly package", consent: false, website: "",
   });
-  const [topic, setTopic] = useState("");
-  const [pkgName, setPkgName] = useState("");
+  const [topic, setTopic] = useState(initialTopic || "");
+  const [pkgName, setPkgName] = useState(initialPkgName || "");
   const [files, setFiles] = useState<File[]>([]);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
@@ -44,7 +41,7 @@ export function QuoteForm({ packages, initialSlug, initialNote }: { packages: Pk
       if (f.full_name.trim().length < 2) e.full_name = "Please enter your name.";
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.trim())) e.email = "Please enter a valid email.";
       if (f.phone.replace(/[^\d+]/g, "").length < 7) e.phone = "Please enter a valid phone number.";
-      if (f.project_description.trim().length < 10) e.project_description = "Please tell us a little about the project (at least 10 characters).";
+      if (f.project_description.trim().length < 10) e.project_description = "Please tell us a little about your business (at least 10 characters).";
     }
     if (s === 3) for (const x of files) { if (!ALLOWED.includes(x.type)) e.files = `${x.name}: file type not allowed.`; else if (x.size > 10_000_000) e.files = `${x.name} is larger than 10 MB.`; }
     if (s === 4 && !f.consent) e.consent = "Please accept to continue.";
@@ -91,18 +88,18 @@ export function QuoteForm({ packages, initialSlug, initialNote }: { packages: Pk
           <fieldset><legend className="font-display text-3xl mb-5">What do you need?</legend>
             <div className="grid sm:grid-cols-2 gap-3">{ONLINE_TOPICS.map((t) => (
               <label key={t.label} className={`flex items-center gap-3 border p-4 cursor-pointer ${topic === t.label ? "border-orange-deep bg-ivory" : "border-charcoal/20"}`}>
-                <input type="radio" name="service" checked={topic === t.label} onChange={() => { setTopic(t.label); set("service", t.service); setPkgName(""); }} className="accent-[#bf4b0b]" />{t.label}
+                <input type="radio" name="service" checked={topic === t.label} onChange={() => { setTopic(t.label); set("service", t.service); setPkgName(""); const monthly = t.label === "A monthly package"; set("ongoing_monthly", monthly); set("once_off", !monthly); }} className="accent-[#bf4b0b]" />{t.label}
               </label>))}</div>
-            <p className="mt-4 text-sm text-charcoal/65">Every service is delivered online. We work from the photos and details you send us.</p>
+            <p className="mt-4 text-sm text-charcoal/65">Everything is done online. We work from the photos and details you send us on WhatsApp.</p>
             {errors.service && <p role="alert" className="mt-2 text-sm text-orange-deep">{errors.service}</p>}
           </fieldset>
         )}
         {step === 1 && (
           <fieldset><legend className="font-display text-3xl mb-2">Choose a package (optional)</legend>
-            <p className="text-sm text-charcoal/65 mb-5">Prices are starting guides only. We confirm everything in a written quotation.</p>
+            <p className="text-sm text-charcoal/65 mb-5">We confirm everything in a written quotation. Ad spend is extra, your choice, paid by you to the platform.</p>
             <div className="grid gap-3">
-              <label className={`flex items-center gap-3 border p-4 cursor-pointer ${!pkgName ? "border-orange-deep bg-ivory" : "border-charcoal/20"}`}><input type="radio" name="pkg" checked={!pkgName} onChange={() => setPkgName("")} className="accent-[#bf4b0b]" />Not sure yet / custom project</label>
-              {pkgOptions.map((p) => <label key={p.slug} className={`flex items-center justify-between gap-3 border p-4 cursor-pointer ${pkgName === label(p) ? "border-orange-deep bg-ivory" : "border-charcoal/20"}`}><span className="flex items-center gap-3"><input type="radio" name="pkg" checked={pkgName === label(p)} onChange={() => setPkgName(label(p))} className="accent-[#bf4b0b]" />{p.name}</span><span className="text-sm text-charcoal/60 shrink-0">{p.price}{p.unit ? ` ${p.unit}` : ""}</span></label>)}
+              <label className={`flex items-center gap-3 border p-4 cursor-pointer ${!pkgName ? "border-orange-deep bg-ivory" : "border-charcoal/20"}`}><input type="radio" name="pkg" checked={!pkgName} onChange={() => setPkgName("")} className="accent-[#bf4b0b]" />Not sure yet</label>
+              {pkgOptions.map((p) => <label key={p.slug} className={`flex items-center justify-between gap-3 border p-4 cursor-pointer ${pkgName === label(p) ? "border-orange-deep bg-ivory" : "border-charcoal/20"}`}><span className="flex items-center gap-3"><input type="radio" name="pkg" checked={pkgName === label(p)} onChange={() => setPkgName(label(p))} className="accent-[#bf4b0b]" />{p.name}</span><span className="text-sm text-charcoal/60 text-right">{priceLabel(p)}</span></label>)}
             </div>
           </fieldset>
         )}
@@ -113,8 +110,8 @@ export function QuoteForm({ packages, initialSlug, initialNote }: { packages: Pk
             <Field label="Business / organisation"><input className="input" autoComplete="organization" value={f.organisation} onChange={(e) => set("organisation", e.target.value)} /></Field>
             <Field label="Email *" error={errors.email}><input type="email" className="input" autoComplete="email" value={f.email} onChange={(e) => set("email", e.target.value)} /></Field>
             <Field label="Phone / WhatsApp *" error={errors.phone}><input type="tel" className="input" autoComplete="tel" value={f.phone} onChange={(e) => set("phone", e.target.value)} /></Field>
-            <div className="sm:col-span-2"><Field label="Tell us about the project *" error={errors.project_description}><textarea rows={5} className="input" value={f.project_description} onChange={(e) => set("project_description", e.target.value)} /></Field></div>
-            <Field label="How will the content be used?"><input className="input" placeholder="Facebook, Instagram, TikTok, WhatsApp, website…" value={f.intended_use} onChange={(e) => set("intended_use", e.target.value)} /></Field>
+            <div className="sm:col-span-2"><Field label="Tell us about your business *" error={errors.project_description}><textarea rows={5} className="input" value={f.project_description} onChange={(e) => set("project_description", e.target.value)} /></Field></div>
+            <Field label="What jobs do you want more of?"><input className="input" placeholder="Roofs, paving, solar installs, renovations…" value={f.intended_use} onChange={(e) => set("intended_use", e.target.value)} /></Field>
             <Field label="Estimated budget"><select className="input" value={f.estimated_budget} onChange={(e) => set("estimated_budget", e.target.value)}><option value="">Select…</option>{BUDGETS.map((b) => <option key={b}>{b}</option>)}</select></Field>
             <Field label="Preferred start date" hint="A preference only."><input type="date" className="input" min={new Date().toISOString().slice(0, 10)} value={f.preferred_date} onChange={(e) => set("preferred_date", e.target.value)} /></Field>
           </div>
@@ -122,11 +119,11 @@ export function QuoteForm({ packages, initialSlug, initialNote }: { packages: Pk
         {step === 3 && (
           <div className="space-y-5">
             <h2 className="font-display text-3xl">Anything else we should know?</h2>
-            <Field label="Additional requirements"><textarea rows={3} className="input" value={f.additional_requirements} onChange={(e) => set("additional_requirements", e.target.value)} /></Field>
-            <Field label="Creative direction or style"><textarea rows={3} className="input" value={f.creative_direction} onChange={(e) => set("creative_direction", e.target.value)} /></Field>
+            <Field label="Areas you work in, and anything else"><textarea rows={3} className="input" value={f.additional_requirements} onChange={(e) => set("additional_requirements", e.target.value)} /></Field>
+            <Field label="Do you have a website or Facebook page already?"><textarea rows={3} className="input" value={f.creative_direction} onChange={(e) => set("creative_direction", e.target.value)} /></Field>
             <div className="flex flex-wrap gap-6 text-sm">
-              <label className="flex items-center gap-2"><input type="radio" name="freq" checked={f.once_off} onChange={() => { set("once_off", true); set("ongoing_monthly", false); }} className="accent-[#bf4b0b]" />Once-off project</label>
-              <label className="flex items-center gap-2"><input type="radio" name="freq" checked={f.ongoing_monthly} onChange={() => { set("once_off", false); set("ongoing_monthly", true); }} className="accent-[#bf4b0b]" />Ongoing monthly content</label>
+              <label className="flex items-center gap-2"><input type="radio" name="freq" checked={f.once_off} onChange={() => { set("once_off", true); set("ongoing_monthly", false); }} className="accent-[#bf4b0b]" />Once-off video advert</label>
+              <label className="flex items-center gap-2"><input type="radio" name="freq" checked={f.ongoing_monthly} onChange={() => { set("once_off", false); set("ongoing_monthly", true); }} className="accent-[#bf4b0b]" />Monthly package</label>
             </div>
             <Field label="Reference files (optional)" error={errors.files} hint="Up to 5 files, 10 MB each. JPG, PNG, WebP, PDF, MP4 or TXT.">
               <input type="file" multiple accept=".jpg,.jpeg,.png,.webp,.pdf,.mp4,.txt" className="input" onChange={(e) => setFiles(Array.from(e.target.files || []).slice(0, 5))} />

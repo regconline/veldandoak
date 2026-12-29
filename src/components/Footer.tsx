@@ -11,15 +11,14 @@ export function Footer({ social = {} as Record<string, string> }) {
       <div className="container-x py-16 grid gap-12 md:grid-cols-12">
         <div className="md:col-span-4">
           <Image src="/brand/logo-full.png" alt="VELD AND OAK" width={1123} height={790} style={{ width: 170, height: "auto" }} />
-          <p className="mt-5 text-sm leading-relaxed max-w-xs">AI Video Adverts | Monthly Content | Social Media | Ads Management. All online.</p>
+          <p className="mt-5 text-sm leading-relaxed max-w-xs">Websites | Google | Social media | Adverts. More calls and paying jobs, all done online.</p>
           <p className="mt-2 text-sm text-muted">Based in North West. Available across South Africa.</p>
         </div>
         <div className="md:col-span-3">
           <h3 className="eyebrow !text-orange mb-4 font-sans">Explore</h3>
           <ul className="space-y-2 text-sm">
             {NAV.map((n) => <li key={n.href}><Link className="hover:text-white" href={n.href}>{n.label}</Link></li>)}
-            <li><Link className="hover:text-white" href="/ai-video-ads/construction">AI adverts for construction</Link></li>
-            <li><Link className="hover:text-white" href="/ai-video-ads/solar">AI adverts for solar installers</Link></li>
+            <li><Link className="hover:text-white" href="/packages#video-adverts">Video adverts</Link></li>
             <li><Link className="hover:text-white" href="/journal">The Creative Journal</Link></li>
             <li><Link className="hover:text-white" href="/quote">Get a Quote</Link></li>
           </ul>

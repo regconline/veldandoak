@@ -4,14 +4,14 @@ import { SITE } from "@/lib/site";
 // Shared search and social metadata for every public page.
 // Titles get " | VELD AND OAK" added by the root layout's title template.
 
-export const DEFAULT_TITLE = "AI Video Production & Video Adverts in South Africa | VELD AND OAK";
+export const DEFAULT_TITLE = "More Calls and Paying Jobs for Trades in South Africa | VELD AND OAK";
 export const DEFAULT_DESCRIPTION =
-  "VELD AND OAK makes AI video adverts, reels and promo videos for South African businesses, and runs their social media and ads. All done online, nationwide, from Bloemhof, North West. Adverts from R2,950.";
+  "VELD AND OAK runs the website, Google listing, social media and adverts for South African builders, installers and trades, so customers find them and call. Three packages from R4,950 a month. All done online, nationwide.";
 
 type PageMetaInput = {
   title: string;
   description: string;
-  path: string; // e.g. "/ai-video-ads"
+  path: string; // e.g. "/packages"
   image?: string;
   absoluteTitle?: boolean;
   noindex?: boolean;
